@@ -36,8 +36,8 @@ We exposed NameSilo. Then our main X account, **@Phish_Destroy**, was locked. We
 | <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/T%20Rex.webp" alt="T Rex" width="25" height="25" />  Database | [`list.json`](https://github.com/phishdestroy/destroylist/blob/main/list.json) |
 
 <div align="center">
-  <img src="https://img.shields.io/badge/Alerts%20Published-138K+-red?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Phishing%20Domains%20Blocked-100%25-black?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Alerts%20Published-138K+-red?style=for-the-badge" alt="Alerts Published: 138K+">
+  <img src="https://img.shields.io/badge/Phishing%20Domains%20Blocked-100%25-black?style=for-the-badge" alt="Phishing Domains Blocked: 100%">
 </div>
 
 </details>
@@ -53,15 +53,15 @@ We exposed NameSilo. Then our main X account, **@Phish_Destroy**, was locked. We
 
 </details>
 
-The account was mass-reported and banned by scam networks.  
+The account was mass-reported by scam networks and then banned.  
 No export, no appeal, no warning — full data wipe.
 
 - <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Chart%20Decreasing.webp" alt="Chart Decreasing" width="25" height="25" />  138,000+ tweets destroyed  
 - <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Printer.webp" alt="Printer" width="25" height="25" />  2,000–3,000 phishing domains exposed monthly  
 - <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Activity/Crystal%20Ball.webp" alt="Crystal Ball" width="25" height="25" />  No recovery, no archive tools  
-- <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/Mouse%20Face.webp" alt="Mouse Face" width="25" height="25" />  Twitter silently deleted entire feed
+- <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Animals%20and%20Nature/Mouse%20Face.webp" alt="Mouse Face" width="25" height="25" />  Twitter silently deleted the entire feed
 
-![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=F72C2C&width=600&lines=Twitter+bans+intelligence,+not+phishing.)
+![Twitter bans intelligence, not phishing.](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=F72C2C&width=600&lines=Twitter+bans+intelligence,+not+phishing.)
 
 <details>
 <summary><strong>View screenshot · Tweet volume before suspension</strong></summary>
@@ -73,7 +73,7 @@ No export, no appeal, no warning — full data wipe.
 <p align="center"><img src="assets/archive-readme/divider.svg" width="100%" alt="" /></p>
 
 <p align="center">
-  <img src="assets/archive-readme/original-animation-1.webp" width="40" />
+  <img src="assets/archive-readme/original-animation-1.webp" width="40" alt="" />
 </p>
 
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/File%20Folder.webp" alt="File Folder" width="25" height="25" />  Archive Contents
@@ -82,7 +82,7 @@ No export, no appeal, no warning — full data wipe.
 |----------------------------|--------------------------------------------------------------|
 | [`CarlyGriggs13_tweets.csv`](CarlyGriggs13_tweets.csv) | Last 3,500 tweets (structured CSV export)                   |
 | [`domains.json`](domains.json)             | Collected phishing domains from tweets                      |
-| [`webarchive.json`](webarchive.json)          | Archived tweet URLs via WebArchive                          |
+| [`webarchive.json`](webarchive.json)          | Archived tweet URLs via the Wayback Machine                 |
 | [`tweets_with_screenshots.txt`](tweets_with_screenshots.txt) | Preserved tweet records with screenshot references |
 | [`tweetfeed/`](tweetfeed/)               | Raw tweet logs (approx. 1 month)                            |
 | [`screen.png`](screen.png)               | Screenshot of suspended account                             |
@@ -97,12 +97,12 @@ No export, no appeal, no warning — full data wipe.
 ⬇️ [`CarlyGriggs13_tweets.csv`](./CarlyGriggs13_tweets.csv) — structured export of last 3,500 tweets.  
 Includes tweet ID, timestamp, body text, and links. Suitable for filtering, analysis, and processing.
 
-![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=00F73B&width=435&lines=We+don%E2%80%99t+care.+We+scale.)
+![We don’t care. We scale.](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=00F73B&width=435&lines=We+don%E2%80%99t+care.+We+scale.)
 
 <p align="center"><img src="assets/archive-readme/divider.svg" width="100%" alt="" /></p>
 
 <p align="center">
-  <img src="assets/archive-readme/original-animation-2.webp" width="40" />
+  <img src="assets/archive-readme/original-animation-2.webp" width="40" alt="" />
 </p>
 
 
@@ -110,10 +110,10 @@ Includes tweet ID, timestamp, body text, and links. Suitable for filtering, anal
 ## <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Symbols/Baby%20Symbol.webp" alt="Baby Symbol" width="25" height="25" />  Message to Scam Networks <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Telegram-Animated-Emojis/main/Objects/Hourglass%20Not%20Done.webp" alt="Hourglass Not Done" width="25" height="25" />  <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Smilies/Pile%20of%20Poo.png" alt="Pile of Poo" width="25" height="25" />
 
 <p align="right">
-  <img src="https://user-images.githubusercontent.com/74038190/229223156-0cbdaba9-3128-4d8e-8719-b6b4cf741b67.gif" width="50" />
+  <img src="https://user-images.githubusercontent.com/74038190/229223156-0cbdaba9-3128-4d8e-8719-b6b4cf741b67.gif" width="50" alt="" />
 </p>
 
-![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F738E9&width=460&lines=Phishing+dies.+We+multiply.)
+![Phishing dies. We multiply.](https://readme-typing-svg.demolab.com?font=Fira+Code&pause=1000&color=F738E9&width=460&lines=Phishing+dies.+We+multiply.)
 
 You banned a name. We published ten more.  
 You think Twitter bans stop takedowns? No.
@@ -137,11 +137,11 @@ That’s not a threat — that’s a guarantee.
 <p align="center"><img src="assets/archive-readme/divider.svg" width="100%" alt="" /></p>
 
 <p align="left">
-  <img src="https://media.giphy.com/media/2fC8cduAc35UIAxHDE/giphy.gif" width="100">
+  <img src="https://media.giphy.com/media/2fC8cduAc35UIAxHDE/giphy.gif" width="100" alt="">
   &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://c.tenor.com/3dgbcMt6Kx4AAAAi/spider-insect.gif" width="28">
+  <img src="https://c.tenor.com/3dgbcMt6Kx4AAAAi/spider-insect.gif" width="28" alt="Animated spider">
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%">
+  <img src="https://raw.githubusercontent.com/trinib/trinib/82213791fa9ff58d3ca768ddd6de2489ec23ffca/images/footer.svg" width="100%" alt="Footer banner">
 </p>
