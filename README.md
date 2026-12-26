@@ -11,6 +11,10 @@
   <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.txt"><img src="assets/archive-readme/names.svg" width="31%" alt="Download domains.txt"></a>
 </p>
 
+<p align="center">
+  <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/">@CarlyGriggs13</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/">@Phish_Destroy</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/">Data guide</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/directory.html">Report index</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/datasets.json">JSON-LD catalog</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/llms.txt">Plain text guide</a>
+</p>
+
 # Our reports are back in our hands
 
 Three times, X’s automated system approved our appeal. Three times, we tried to log in. Same locked account.
@@ -23,7 +27,19 @@ If you’re investigating a scam today, a screenshot we posted two years ago mig
 
 That’s why we put this archive here. [Look up a single domain](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains), [find an old post](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts) or download the full collection. No X account required.
 
-## Download the archive
+**[All 165,720 domains from both accounts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/domains.txt.gz)** · [Checksum](data/SHA256SUMS) · [Compare coverage](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/)
+
+The combined file is a gzipped text list with one name per line. Each name appears once. Use the separate collections below to trace a name to its source.
+
+## Phish_Destroy scan index
+
+**[Browse @Phish_Destroy alerts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/)** · [Domain names](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/domains.txt) · [Alert metadata](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/posts.jsonl.gz) · [Screenshot links](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/screenshots.txt.gz) · [Checksums](phish-destroy/archive/SHA256SUMS)
+
+The main account has a separate collection of **36,414 alerts** from December 15, 2021 through April 21, 2025. They point to 35,964 distinct urlscan reports. Of those, **35,117** are absent from the @CarlyGriggs13 gallery. The two collections share 847 scan IDs, giving **190,399 distinct reports** across both. Switch accounts above the archive title to repeat a search in the other collection.
+
+We included only original posts with a standard phishing alert heading, media and one identifiable urlscan report. Each row contains the post ID, UTC timestamp, domain when identifiable and report link. We left out replies, reposts, post text, attachments, personal messages and account data. The 32,740 names are listed separately. A blank domain means the alert lacked a name we could reliably extract.
+
+## Download the @CarlyGriggs13 archive
 
 | File | Contents | Size |
 | --- | --- | ---: |
@@ -51,9 +67,9 @@ If you only need the names, [the plain list](archive/domains.txt) is sorted, ded
 
 [Browse all 2,595 numbered pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html) · [See the earliest posts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts&sort=old)
 
-## What the archive covers
+## What the @CarlyGriggs13 archive covers
 
-The data comes from the December 20, 2026 export of **@CarlyGriggs13**. The account that regained access was **@Phish_Destroy**. Its timeline is separate.
+The data comes from the December 20, 2026 export of **@CarlyGriggs13**. The separate @Phish_Destroy selection is excluded from these counts.
 
 We matched all 163,958 IDs in nine export files against X’s post headers. We excluded 37 records marked as withheld. The remaining **157,819 posts, 57 replies and 6,045 reposts** span November 22, 2022 through February 1, 2026 UTC. Some months have no entries.
 
@@ -113,6 +129,10 @@ python tools/build.py "/path/to/unpacked-x-export"
 python tools/gallery.py
 python tools/verify.py
 python tools/pages.py
+python tools/scan_alerts.py "/path/to/unpacked-Phish_Destroy-export"
+python tools/verify_alerts.py
+python tools/site.py
+python tools/check_site.py
 ```
 
 The builder checks the account and IDs. The gallery script writes the domain files, screenshot links and checksums. The verifier compares the files with the post data and gallery index. The page generator preserves 80,405 earlier card IDs. The local preview accepts an optional `--export` folder to show X attachments when a remote image fails. The reader labels these separately because the two images can differ.

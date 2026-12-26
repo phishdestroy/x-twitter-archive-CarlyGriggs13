@@ -1,0 +1,116 @@
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "@id": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/#catalog",
+  "name": "PhishDestroy phishing research datasets",
+  "url": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/",
+  "creator": {
+    "@type": "Organization",
+    "name": "PhishDestroy",
+    "url": "https://phishdestroy.io/"
+  },
+  "description": "Two historical X collections with downloadable reports, domain lists and links to urlscan screenshots.",
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "@id": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#dataset",
+      "url": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/",
+      "name": "PhishDestroy · @CarlyGriggs13 phishing report archive",
+      "description": "163,921 historical posts, replies and reposts from @CarlyGriggs13 on X (Twitter), including reported domains, UTC timestamps, text and urlscan references.",
+      "creator": {
+        "@type": "Organization",
+        "name": "PhishDestroy",
+        "url": "https://phishdestroy.io/"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "temporalCoverage": "2022-11-22/2026-02-01",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "@CarlyGriggs13 · Records (JSONL · gzip)",
+          "encodingFormat": "application/gzip",
+          "contentSize": "14828522 bytes",
+          "contentUrl": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/posts.jsonl.gz"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "@CarlyGriggs13 · Domain names (TXT)",
+          "encodingFormat": "text/plain",
+          "contentSize": "2761242 bytes",
+          "contentUrl": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.txt"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "@CarlyGriggs13 · Domain mentions and dates (CSV · ZIP)",
+          "encodingFormat": "application/zip",
+          "contentSize": "2357442 bytes",
+          "contentUrl": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.csv.zip"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "@CarlyGriggs13 · Screenshot links (TXT · gzip)",
+          "encodingFormat": "application/gzip",
+          "contentSize": "3213656 bytes",
+          "contentUrl": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/screenshots.txt.gz"
+        }
+      ],
+      "keywords": [
+        "phishing reports",
+        "domain history",
+        "urlscan",
+        "Twitter archive"
+      ],
+      "isPartOf": {
+        "@id": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/#catalog"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/#dataset",
+      "url": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/",
+      "name": "PhishDestroy · @Phish_Destroy phishing alert index",
+      "description": "36,414 phishing alerts posted by @Phish_Destroy. Each record contains the X post ID, UTC timestamp, domain where identifiable and urlscan report URL. Post text is excluded.",
+      "creator": {
+        "@type": "Organization",
+        "name": "PhishDestroy",
+        "url": "https://phishdestroy.io/"
+      },
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "temporalCoverage": "2021-12-15/2025-04-21",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "@Phish_Destroy · Records (JSONL · gzip)",
+          "encodingFormat": "application/gzip",
+          "contentSize": "1732709 bytes",
+          "contentUrl": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/posts.jsonl.gz"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "@Phish_Destroy · Domain names (TXT)",
+          "encodingFormat": "text/plain",
+          "contentSize": "660687 bytes",
+          "contentUrl": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/domains.txt"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "@Phish_Destroy · Screenshot links (TXT · gzip)",
+          "encodingFormat": "application/gzip",
+          "contentSize": "761270 bytes",
+          "contentUrl": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/screenshots.txt.gz"
+        }
+      ],
+      "keywords": [
+        "phishing reports",
+        "domain history",
+        "urlscan",
+        "Twitter archive"
+      ],
+      "isPartOf": {
+        "@id": "https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/#catalog"
+      }
+    }
+  ]
+}

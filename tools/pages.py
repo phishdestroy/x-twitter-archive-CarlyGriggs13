@@ -75,7 +75,7 @@ def navigation(n):
     return '<div class="pagination">'+' '.join(links)+'</div>'
 
 
-sitemap=[SITE]
+sitemap=[SITE, SITE+'phish-destroy/', SITE+'data/', SITE+'web/directory.html']
 for n,rows in enumerate(groups,1):
     name=f'page{n}.html'
     canonical=SITE+'web/'+name

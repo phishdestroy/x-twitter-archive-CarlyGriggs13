@@ -1,0 +1,48 @@
+# PhishDestroy | Phishing report archives
+
+> Across both collections there are 190,399 distinct urlscan reports and 165,720 distinct domain names. The collections share 847 scan IDs. Count each scan ID once when combining the galleries.
+
+These are historical reports. A mention does not establish who controls a domain today. Check current evidence before taking action. Screenshots are served by urlscan and may become unavailable.
+
+- [Combined unique domains, gzip](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/domains.txt.gz)
+- [Field guide](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/)
+- [DataCatalog and Dataset metadata](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/datasets.json)
+- [Static report index](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/directory.html)
+- [Source and methodology](https://github.com/phishdestroy/x-twitter-archive-CarlyGriggs13)
+
+## @CarlyGriggs13
+
+163,921 historical posts, replies and reposts from @CarlyGriggs13 on X (Twitter), including reported domains, UTC timestamps, text and urlscan references.
+2022-11-22 to 2026-02-01 UTC · 139,935 domain names
+
+This collection includes replies and reposts. We excluded 37 withheld records. The gallery also preserves 267 scan references from text and older collections. The CSV groups mentions by domain.
+
+- [Search @CarlyGriggs13](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/)
+- [posts.jsonl.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/posts.jsonl.gz)
+- [domains.txt](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.txt)
+- [domains.csv.zip](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.csv.zip)
+- [screenshots.txt.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/screenshots.txt.gz)
+- [SHA-256](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/SHA256SUMS)
+
+## @Phish_Destroy
+
+36,414 phishing alerts posted by @Phish_Destroy. Each record contains the X post ID, UTC timestamp, domain where identifiable and urlscan report URL. Post text is excluded.
+2021-12-15 to 2025-04-21 UTC · 32,740 domain names
+
+We kept original alerts with the standard phishing alert heading, attached media and one identifiable scan. We excluded replies, reposts, private correspondence and free text. In 204 alerts the domain field is empty.
+
+- [Search @Phish_Destroy](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/)
+- [posts.jsonl.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/posts.jsonl.gz)
+- [domains.txt](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/domains.txt)
+- [screenshots.txt.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/screenshots.txt.gz)
+- [SHA-256](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/archive/SHA256SUMS)
+
+## Fields
+
+Read id as a string to preserve every digit. created_utc is the post time in UTC. domain is the name extracted from the post, when available. urlscan links to the scan result. Only the full archive includes type, text, reply_to and media_count.
+
+First and last mention dates refer to posts. They do not tell you when a domain was registered. Only one repost explicitly supplies a registrar and registration date. We have not independently verified that claim.
+
+## Citation
+
+Credit PhishDestroy and the source account. Include the post ID, UTC date, urlscan report URL and access date. For bulk analyses, also record the file name and SHA-256 digest.

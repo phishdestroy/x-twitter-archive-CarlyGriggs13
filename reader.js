@@ -1,9 +1,10 @@
 'use strict';
 // A mirror can replace this relative path. Cross-origin hosts must allow GET from the site.
 const source = 'archive/posts.jsonl.gz';
+const scansOnly = archive.handle === 'Phish_Destroy';
+const author = '@' + archive.handle;
 const el = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('en-US');
-if (innerWidth < 500) el('q').placeholder = 'Domain, text or ID';
 const size = 18;
 const offline = location.protocol === 'file:';
 const dateLabel = new Intl.DateTimeFormat('en-GB', {year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
@@ -28,7 +29,7 @@ function entry(r) {
   get('time').dateTime = r.created_utc;
   get('time').textContent = dateLabel.format(new Date(r.created_utc));
   get('.when small').textContent = r.created_utc.slice(11,16) + ' UTC';
-  const text = r.text.replace(/https:\/\/t\.co\/\w+/g, '').trim();
+  const text = (r.text || '').replace(/https:\/\/t\.co\/\w+/g, '').trim();
   const tags = [...new Set(text.match(/#[\p{L}\p{N}_]+/gu) || [])];
   if (r.domain) {
     get('strong').textContent = r.domain.replaceAll('.', '[.]');
@@ -38,14 +39,27 @@ function entry(r) {
     get('strong').textContent = text || 'Post with a link';
     get('.subject span').textContent = 'ID ' + r.id;
   }
-  get('.kind').textContent = r.type === 'post' && r.domain ? 'Report' : r.type[0].toUpperCase() + r.type.slice(1);
+  if (scansOnly) {
+    get('strong').textContent = label(r);
+    get('.subject span').textContent = author + ' · ID ' + r.id;
+    get('.kind').textContent = 'Scan';
+    get('.body p').textContent = 'urlscan · ' + scanId(r);
+    get('.body small').textContent = 'Alert metadata only · ' + r.created_utc;
+  } else {
+    get('.kind').textContent = r.type === 'post' && r.domain ? 'Report' : r.type[0].toUpperCase() + r.type.slice(1);
+    get('.body p').textContent = r.text;
+    get('.body small').textContent = 'ID ' + r.id + ' · ' + r.type + ' · ' + r.media_count + (r.media_count === 1 ? ' attachment on X' : ' attachments on X');
+  }
   if (r.domain) get('.kind').classList.add('trace');
-  get('.body p').textContent = r.text;
-  get('.body small').textContent = 'ID ' + r.id + ' · ' + r.type + ' · ' + r.media_count + (r.media_count === 1 ? ' attachment on X' : ' attachments on X');
   const actions = get('.actions');
+  if (scansOnly) {
+    const shot = new URL(location.href);
+    shot.hash = new URLSearchParams({view:'gallery',q:scanId(r)});
+    actions.append(link('Screenshot ↗',shot.href));
+  }
   if (/^https:\/\/urlscan\.io\/result\/[a-f0-9-]{36}\/$/i.test(r.urlscan))
     actions.append(link('urlscan report ↗',r.urlscan));
-  actions.append(link('Original on X ↗','https://x.com/CarlyGriggs13/status/' + r.id));
+  actions.append(link('Original on X ↗','https://x.com/' + archive.handle + '/status/' + r.id));
   if (r.reply_to) actions.append(link('Parent on X ↗','https://x.com/i/status/' + r.reply_to));
   const share = new URL(location.href);
   share.hash = new URLSearchParams({view:'posts',q:r.id});
@@ -96,6 +110,7 @@ function restore() {
   page = Math.max(1,parseInt(params.get('page'),10)||1);
 }
 function chart() {
+  const peakCaption = el('monthHint').textContent;
   const counts = archive.months, peak = Math.max(...Object.values(counts));
   for (let d = new Date(archive.start.slice(0,7)+'-01');d <= new Date(archive.end);d.setUTCMonth(d.getUTCMonth()+1)) {
     const key = d.toISOString().slice(0,7);
@@ -107,10 +122,12 @@ function chart() {
     bar.setAttribute('aria-label',title);
     const column = document.createElement('span');
     column.style.height = Math.max(4,100*counts[key]/peak)+'%';
+    column.style.setProperty('--delay',el('bars').childElementCount*9+'ms');
+    if (counts[key]===peak) bar.dataset.peak='true';
     bar.append(column);
     bar.dataset.month = key;
     bar.onfocus = bar.onmouseenter = () => el('monthHint').textContent = title;
-    bar.onblur = bar.onmouseleave = () => el('monthHint').textContent = 'Select a month to filter';
+    bar.onblur = bar.onmouseleave = () => el('monthHint').textContent = peakCaption;
     bar.onclick = () => {
       const last = new Date(Date.UTC(+key.slice(0,4),+key.slice(5),0)).toISOString().slice(0,10);
       el('from').value = key+'-01' < archive.start ? archive.start : key+'-01';
@@ -127,14 +144,33 @@ const modeTypes = {
   domains: [['','All domains'],['repeated','Multiple mentions'],['registrar','Registrar stated']]
 };
 const domainFields = ['domain','records','first_mention_utc','last_mention_utc','registrar_as_posted','registered_utc_as_posted','source_post_id'];
+if (scansOnly) {
+  modeTypes.gallery = [['','All scans'],['domain','With domain'],['unnamed','No domain']];
+  modeTypes.posts = [['','All alerts'],['domain','With domain'],['unnamed','No domain']];
+  modeTypes.domains = modeTypes.domains.filter(([key]) => key !== 'registrar');
+  domainFields.length = 4;
+}
+function updatePlaceholder() {
+  const short = innerWidth < 500;
+  el('q').placeholder = view==='domains' ? (short || scansOnly ? 'Domain name' : 'Domain or registrar')
+    : short ? 'Domain or ID' : scansOnly ? 'Domain, post ID or scan ID' : 'Domain, keyword, #tag or ID';
+}
+window.matchMedia('(max-width: 499px)').addEventListener('change', updatePlaceholder);
+
 function changeMode(mode) {
   view = Object.hasOwn(modeTypes,mode) ? mode : 'gallery';
   el('type').replaceChildren(...modeTypes[view].map(([value,title])=>new Option(title,value)));
   for (const button of el('modes').children) button.setAttribute('aria-pressed',String(button.dataset.view===view));
   el('list').className = view;
-  el('q').placeholder = view==='domains' ? 'Domain or registrar' : innerWidth<500 ? 'Domain, text or ID' : 'Domain, keyword, #tag or ID';
+  updatePlaceholder();
   el('explain').textContent = view==='domains' ? 'Dates show the first and last post in this archive. Registration details are shown only when stated in a post. Date filters use the last mention.' :
     view==='gallery' ? 'Snapshots load from urlscan.io as you scroll. Dates refer to posts. Select an image to enlarge it.' : '';
+  if (scansOnly) {
+    el('explain').textContent = view==='domains'
+      ? 'First and last mentions in these alerts, in UTC. Date filters use the last mention.'
+      : view==='posts' ? 'Only alert dates, IDs, domains and scan links are included. Open an alert for its source.'
+      : 'One image per distinct urlscan report. Dates refer to alerts. Images load from urlscan.io.';
+  }
 }
 function element(tag,cls,text) {
   const e=document.createElement(tag);
@@ -155,7 +191,7 @@ function picture(r,full=false) {
   const badge=element('span','badge','urlscan');
   let local=false;
   img.onerror=()=>{
-    if(!local && r.id && location.hostname==='127.0.0.1') {
+    if(!scansOnly && !local && r.id && location.hostname==='127.0.0.1') {
       local=true;
       badge.textContent='X attachment';
       img.src='attachment/'+r.id;
@@ -199,7 +235,7 @@ function card(r,i) {
   if(r.created_utc) date.dateTime=r.created_utc;
   const tags=element('div','tags');
   const mentions=element('div','tags mentions');
-  for(const word of [...new Set(r.text.match(/[#@][\p{L}\p{N}_]+/gu)||[])]) {
+  for(const word of [...new Set((r.text||'').match(/[#@][\p{L}\p{N}_]+/gu)||[])]) {
     const tag=element('button','',word);
     tag.onclick=()=>{el('q').value=word; search();};
     (word.startsWith('@')?mentions:tags).append(tag);
@@ -207,7 +243,7 @@ function card(r,i) {
   const actions=element('div','cardlinks');
   actions.append(link('urlscan ↗',r.urlscan),link('PNG ↗',png(r)));
   if(r.id) {
-    const button=element('button','link','View post');
+    const button=element('button','link',scansOnly?'View alert':'View post');
     button.onclick=()=>selectPosts(r.id);
     actions.append(button);
   }
@@ -231,13 +267,14 @@ function card(r,i) {
 function table(rows) {
   const grid=element('table');
   const head=grid.createTHead().insertRow();
-  const cols=['Domain','Posts','First mention','Last mention','Registrar','Registered'];
+  const cols=['Domain',scansOnly?'Alerts':'Posts','First mention','Last mention','Registrar','Registered'];
+  if(scansOnly) cols.length=4;
   for(const title of cols) head.append(element('th','',title));
   const body=grid.createTBody();
   for(const [name,count,first,last,registrar,created,id] of rows) {
     const tr=body.insertRow();
     const values=[name.replaceAll('.','[.]'),count,first.slice(0,10),last.slice(0,10),registrar||'—',created.slice(0,10)||'—'];
-    values.forEach((v,i)=>{
+    values.slice(0,cols.length).forEach((v,i)=>{
       const cell=tr.insertCell();
       cell.dataset.label=cols[i];
       if(!i || i===4 && id) {
@@ -362,13 +399,14 @@ async function search(target=1,reuse=false,save=true,force=false) {
         for(let i=start;i<archive.total;i++) {
           if(!(i%8000)) {showStatus('Searching… '+Math.floor(i/archive.total*100)+'%');await yieldUI();}
           const r=data(i);
+          if(scansOnly && (type==='domain'&&!r.domain || type==='unnamed'&&r.domain)) continue;
           if(view==='gallery') {
             if(!r.urlscan||seen.has(r.urlscan)) continue;
-          } else if(type&&!(type==='domain'?r.domain:type==='scan'?r.urlscan:r.type===type)) continue;
+          } else if(!scansOnly&&type&&!(type==='domain'?r.domain:type==='scan'?r.urlscan:r.type===type)) continue;
           const day=r.created_utc.slice(0,10);
           if(from&&day<from||to&&day>to) continue;
           if(query&&!(r.domain.includes(query)||r.id.includes(query)||r.urlscan.toLowerCase().includes(query)||
-            r.text.toLowerCase().replaceAll('[.]','.').includes(query))) continue;
+            (r.text||'').toLowerCase().replaceAll('[.]','.').includes(query))) continue;
           if(view==='gallery') seen.add(r.urlscan);
           found.push(i);
         }
@@ -425,10 +463,11 @@ async function downloadCsv(mode,ext='csv') {
         await yieldUI();
       }
       const r=getRow(selected?selected[i]:i,format);
-      const values=format==='domains'?r:format==='gallery'?[r.domain,r.created_utc,r.id,r.urlscan,png(r)]:archive.fields.map(field=>r[field]);
+      const values=format==='domains'?r.slice(0,domainFields.length):format==='gallery'?[r.domain,r.created_utc,r.id,r.urlscan,png(r)]:archive.fields.map(field=>r[field]);
       if(ext==='csv') buffer+=csvRow(values);
       else if(ext==='txt') {
-        if(format==='posts') buffer+=r.created_utc+' · '+r.id+'\r\n'+r.text+'\r\n\r\n';
+        if(scansOnly&&format==='posts') buffer+=[r.created_utc,r.id,r.domain,r.urlscan].join('\t')+'\r\n';
+        else if(format==='posts') buffer+=r.created_utc+' · '+r.id+'\r\n'+r.text+'\r\n\r\n';
         else buffer+=(format==='domains'?r[0]:png(r))+'\r\n';
       } else {
         if(ext==='json'&&i) buffer+=',\n';
@@ -438,7 +477,7 @@ async function downloadCsv(mode,ext='csv') {
     chunks.push(new Blob([buffer]));
     if(ext==='json') chunks.push('\n]\n');
     const a=document.createElement('a');
-    a.download='CarlyGriggs13-'+format+(selection?'-selection':'')+'.'+ext;
+    a.download=archive.handle+'-'+format+(selection?'-selection':'')+'.'+ext;
     a.href=URL.createObjectURL(new Blob(chunks,{type:({csv:'text/csv',json:'application/json',jsonl:'application/x-ndjson',txt:'text/plain'})[ext]+';charset=utf-8'}));
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
@@ -446,13 +485,22 @@ async function downloadCsv(mode,ext='csv') {
   });
 }
 
+el('collection')?.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const next = new URL(el('collection').href);
+  const params = new URLSearchParams({view});
+  if(el('q').value) params.set('q',el('q').value);
+  next.hash=params;
+  location.assign(next);
+});
 el('total').textContent = fmt(archive.total);
 el('hosts').textContent = fmt(archive.domains);
 el('raw').href = source;
 el('raw').textContent = 'JSONL · gzip · '+(archive.bytes/1e6).toFixed(1)+' MB';
 el('local').hidden = !offline;
 el('file').onchange = () => { data = domainRows = undefined; search(); };
-el('about').onclick = () => el('story').showModal();
+el('moreAbout').onclick = el('about').onclick = () => el('story').showModal();
 el('get').onclick = () => el('downloads').showModal();
 el('csv').onclick = () => downloadCsv('posts');
 el('domains').onclick = () => downloadCsv('domains');
@@ -461,14 +509,18 @@ el('export').onclick=async()=>{
   if(changed()||!count()) return;
   el('exportTitle').textContent=el('count').textContent;
   el('exportHint').textContent=view==='gallery'?'Includes direct screenshot links. TXT contains PNG links only.':view==='domains'?'Includes mention dates and reported registration details. TXT contains domain names only.':'Includes the complete text of matching posts. TXT includes dates and IDs.';
+  if(scansOnly && view!=='gallery') el('exportHint').textContent=view==='domains'?
+    'Includes counts and UTC dates. TXT contains names only.':'Includes IDs, UTC dates, domain names where available and urlscan links.';
   el('formats').showModal();
 };
 for(const button of document.querySelectorAll('[data-format]')) button.onclick=()=>downloadCsv('selection',button.dataset.format);
 function theme(value) {
   document.documentElement.dataset.theme=value;
-  el('theme').textContent=value==='night'?'☀':'☾';
+  const dark=value==='night';
+  el('theme').setAttribute('aria-label',dark?'Use light theme':'Use dark theme');
+  el('theme').querySelector('use').setAttribute('href',dark?'#sun':'#moon');
 }
-try {theme(localStorage.getItem('color')||'night');} catch {}
+try {theme(localStorage.getItem('color')||'day');} catch {theme('day');}
 el('theme').onclick=()=>{
   theme(document.documentElement.dataset.theme==='night'?'day':'night');
   try {localStorage.setItem('color',document.documentElement.dataset.theme);} catch {}

@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = {'index.html','reader.js','reader.css','archive/manifest.js','archive/gallery.js',
          'archive/domains.txt','archive/domains.csv.zip','archive/screenshots.txt.gz',
          'archive/posts.jsonl.gz','archive/SHA256SUMS','web/index.html','web/pages.css','web/pages.js','sitemap.xml'}
+FILES.update({'data/index.html','data/domains.txt.gz','data/SHA256SUMS','web/directory.html','assets/archive-share.png',
+              'assets/mark.svg','datasets.json','llms.txt'})
+FILES.update('phish-destroy/'+name for name in (
+    'index.html','archive/manifest.js','archive/posts.jsonl.gz','archive/domains.txt',
+    'archive/screenshots.txt.gz','archive/SHA256SUMS'))
 attachments = {}
 
 
@@ -22,8 +27,12 @@ class Reader(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path[1:] or 'index.html'
-        if path == 'web/':
+        if path == 'data/':
+            path = 'data/index.html'
+        elif path == 'web/':
             path = 'web/index.html'
+        elif path == 'phish-destroy/':
+            path = 'phish-destroy/index.html'
         if path in FILES or re.fullmatch(r'web/page\d{1,5}\.html', path):
             target = ROOT / path
         elif path.startswith('attachment/'):

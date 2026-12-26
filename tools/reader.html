@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+  $head
+  <noscript><style>.workbench,.activity,.toolbar,#get,#about,#moreAbout,#theme{display:none}.hero{display:block;margin-bottom:20px}</style></noscript>
+  <script defer src="archive/manifest.js"></script>
+$extra_script
+  <script defer src="${prefix}reader.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="activity" viewBox="0 0 24 24"><path d="M3 20h18M5 15v-4m5 4V5m5 10V8m5 7V3"/></symbol>
+  <symbol id="pointer" viewBox="0 0 24 24"><path d="M4 4l7 17 2-8 8-2z"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 13a9 9 0 1 1-10-10 7.5 7.5 0 0 0 10 10Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
+</svg>
+$navigation
+<main class="bound">
+  <section class="hero" aria-labelledby="headline">
+    <div>
+      <div class="collections" role="group" aria-label="Source account">$accounts</div>
+      <h1 id="headline">$headline<br><span>$subhead</span></h1>
+      <p class="lede">$lede</p>
+      <dl class="figures">
+        <div><dt>$unit_label</dt><dd id="total">$total</dd></div>
+        <div><dt>Domains</dt><dd id="hosts">$domains</dd></div>
+        <div><dt>Scan links</dt><dd>$scans</dd></div>
+      </dl>
+    </div>
+    <figure class="activity">
+      <figcaption class="legend"><span><svg><use href="#activity"/></svg> Monthly activity</span><span id="monthHint">$peak</span></figcaption>
+      <div id="bars" role="group" aria-label="Filter by month"></div>
+      <div class="years">$years</div>
+      <p class="chart-note"><svg><use href="#pointer"/></svg> Select a month to filter $unit. All dates are UTC.</p>
+    </figure>
+  </section>
+  <div class="workbench" id="browse">
+  <div id="modes" role="group" aria-label="Browse by">
+    <button data-view="gallery" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Screenshots</button>
+    <button data-view="posts" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg> $post_label</button>
+    <button data-view="domains" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Domains</button>
+  </div>
+  <form id="filters">
+    <div class="query"><label><svg><use href="#search"/></svg><input id="q" name="q" type="search" maxlength="300" aria-label="Search archive" placeholder="Domain, keyword, #tag or post ID" autocomplete="off"></label><button class="solid">Search</button></div>
+    <button id="expand" type="button" aria-expanded="false">Filters</button>
+    <div class="options">
+      <label>Type<select id="type" name="type"><option value="">All records</option><option value="post">Posts</option><option value="reply">Replies</option><option value="repost">Reposts</option><option value="domain">With domain</option><option value="scan">With urlscan</option></select></label>
+      <label>From<input type="date" id="from" name="from"></label>
+      <label>To<input type="date" id="to" name="to"></label>
+      <button class="link" id="reset" type="button">Reset</button>
+    </div>
+  </form>
+  </div>
+  <noscript>Enable JavaScript for search or <a href="archive/posts.jsonl.gz">download JSONL</a>.</noscript>
+  <div id="local" hidden>For offline search, open <strong>posts.jsonl.gz</strong> from the archive folder. The file stays on this device. <input type="file" aria-label="Choose local archive" id="file" accept=".gz"></div>
+  <section id="results" aria-label="Results">
+    <div class="toolbar">
+      <h2 id="count" aria-live="polite">$count_label</h2>
+      <select id="order" aria-label="Sort by date"><option value="">Newest first</option><option value="old">Oldest first</option></select>
+      <button class="link" id="export"><svg><use href="#download"/></svg> Export ▾</button>
+    </div>
+    <div id="status" role="status" hidden></div>
+    <p id="explain"></p>
+    <div id="list">$examples</div>
+    <div id="pager" hidden><button id="prev">← Previous</button><form id="jump"><input aria-label="Page number" id="pageNumber" type="number" min="1" required> <span id="page"></span></form><button id="next">Next →</button></div>
+  </section>
+  <section class="guide" aria-labelledby="coverage">
+    <div class="eyebrow">Collection notes</div>
+    <h2 id="coverage">What’s in the @$handle archive?</h2>
+    <p>$summary</p>
+    <p>$limitations</p>
+    <div class="resource-links"><button class="link" id="moreAbout">About this archive</button>$resources</div>
+  </section>
+</main>
+$footer
+<dialog id="zoom" aria-label="Screenshot viewer">
+  <div class="zoom-head"><strong id="zoom-title"></strong><form method="dialog"><button aria-label="Close">×</button></form></div>
+  <div id="zoom-image"></div>
+  <div class="zoom-footer"><button id="backShot">← Prev</button><a id="zoom-link" target="_blank" rel="noopener noreferrer">urlscan report ↗</a><button id="nextShot">Next →</button></div>
+</dialog>
+<dialog id="story">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="label">From PhishDestroy</div>
+  $story
+  <a href="https://mastodon.social/@phishdestroy">PhishDestroy on Mastodon ↗</a>
+</dialog>
+<dialog id="formats">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="label">Export results</div>
+  <h2 id="exportTitle"></h2>
+  <p id="exportHint"></p>
+  <button data-format="csv">CSV · Spreadsheet</button>
+  <button data-format="json">JSON · Array</button>
+  <button data-format="jsonl">JSONL · One entry per line</button>
+  <button data-format="txt">TXT · Plain text</button>
+</dialog>
+<dialog id="downloads">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="label">Research files</div>
+  <h2>Download @$handle</h2>
+  <p>$download_note</p>
+  $raw
+  <button id="csv">All $unit · CSV</button>
+  <button id="domains">Unique domains with dates · CSV</button>
+  $other_files
+  <p>Use Export above the results to download every match across pages in CSV, JSON, JSONL or plain text.</p>
+  <a href="archive/SHA256SUMS">SHA-256 checksums</a> · <a href="${prefix}data/index.html">Field guide</a>
+</dialog>
+<template id="entry">
+  <details>
+    <summary>
+      <span class="when"><time></time><small></small></span>
+      <span class="subject"><strong></strong><span></span></span>
+      <span class="kind"></span><svg><use href="#down"/></svg>
+    </summary>
+    <div class="body"><p></p><small></small><div class="actions"></div></div>
+  </details>
+</template>
+</body>
+</html>

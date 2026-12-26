@@ -2,3 +2,8 @@ archive/domains.txt text eol=lf
 archive/SHA256SUMS text eol=lf
 archive/*.gz binary
 archive/*.zip binary
+phish-destroy/archive/*.txt text eol=lf
+phish-destroy/archive/SHA256SUMS text eol=lf
+phish-destroy/archive/*.gz binary
+data/*.gz binary
+data/SHA256SUMS text eol=lf
