@@ -3,6 +3,7 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from icons import icon_links
 import re
 from xml.etree import ElementTree
 
@@ -54,8 +55,20 @@ assert len(set(urls)) == len(urls) == 2599
 pages = re.findall(r'href="(page\d+\.html)"',read('web/directory.html'))
 assert pages == [f'page{i}.html' for i in range(1,2596)]
 assert set(urls) == {SITE,SITE+'phish-destroy/',SITE+'data/',SITE+'web/directory.html'} | {SITE+'web/'+p for p in pages}
+manifest = json.loads(read('site.webmanifest'))
+assert manifest['scope'] == './' and manifest['start_url'] == './'
+assert read('assets/mark.svg').count('<rect ') == 1
+assert (ROOT/'favicon.ico').read_bytes()[:6] == bytes.fromhex('000001000400')
+for icon in manifest['icons'] + [
+        {'src':'assets/apple-touch-icon.png','sizes':'180x180'},
+        {'src':'assets/favicon-32.png','sizes':'32x32'}]:
+    size = int(icon['sizes'].split('x')[0])
+    image = (ROOT/icon['src']).read_bytes()
+    assert image[16:24] == size.to_bytes(4,'big')*2
+assert icon_links('') in read('web/index.html')
 for url in urls:
     text = file_at(url).read_text(encoding='utf8')
+    assert icon_links("" if url == SITE else "../") in text, url
     assert text.count('<h1') == 1 and '<title>' in text and '<meta name="description"' in text, url
     assert re.findall(r'<link rel="canonical" href="(.*?)"', text) == [url], url
 print(f'OK. {len(urls):,} canonical pages, {len(scans):,} scans, {len(names):,} names and 2 datasets.')

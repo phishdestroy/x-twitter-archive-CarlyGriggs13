@@ -1,0 +1,44 @@
+{
+  "id": "./",
+  "name": "PhishDestroy · Phishing report archive",
+  "short_name": "PhishDestroy",
+  "description": "Search historical phishing reports from @CarlyGriggs13 and @Phish_Destroy.",
+  "lang": "en",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "theme_color": "#255ff3",
+  "background_color": "#f4f6fa",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "@CarlyGriggs13 posts",
+      "url": "./#view=posts"
+    },
+    {
+      "name": "@Phish_Destroy alerts",
+      "url": "./phish-destroy/"
+    },
+    {
+      "name": "Datasets and downloads",
+      "url": "./data/"
+    }
+  ]
+}

@@ -312,9 +312,13 @@ function getRow(i,mode=view) {
   return data ? data(i) : archive.preview[i];
 }
 function count() {return matches?.length ?? (view==='gallery'?gallery.total:archive.total);}
+const originalTitle = document.title;
 function render() {
   const total=count(), pages=Math.ceil(total/size);
   page=Math.max(1,Math.min(pages,page));
+  const section = view==='domains'?'Domains':view==='posts'?(scansOnly?'Alerts':'Posts'):'Screenshots';
+  const number = page>1 ? ' · Page '+page : '';
+  document.title = view==='gallery' && page===1 ? originalTitle : section+number+' · '+author+' | PhishDestroy';
   const start=(page-1)*size;
   visible=[];
   if(view==='gallery' && !matches) {

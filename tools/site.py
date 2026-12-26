@@ -6,6 +6,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from string import Template
+from icons import LOGO, icon_links
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
@@ -19,7 +20,6 @@ FILES = {
     'domains.csv.zip': ('CSV · ZIP', 'application/zip', 'Domain mentions and dates'),
     'screenshots.txt.gz': ('TXT · gzip', 'application/gzip', 'Screenshot links'),
 }
-LOGO = '<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 32 7v10c0 8-8 14-14 17C12 31 4 25 4 17V7Z"/><circle cx="21" cy="11" r="3"/><path d="M21 14v6a5 5 0 0 1-10 0v-4l4 3"/></svg>'
 template = Template((TOOLS/'reader.html').read_text(encoding='utf8'))
 
 
@@ -77,7 +77,7 @@ def head(prefix, section, title, description, schema):
   <meta name="description" content="{description}">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="{url}">
-  <link rel="icon" href="{prefix}assets/mark.svg" type="image/svg+xml">
+  {icon_links(prefix)}
   <link rel="alternate" type="application/ld+json" href="{prefix}datasets.json" title="PhishDestroy data catalog">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="PhishDestroy">
@@ -137,7 +137,7 @@ def landing(section, ds):
         unit = 'alerts'
         accounts = '<a id="collection" href="../index.html">@CarlyGriggs13</a><strong aria-current="page">@Phish_Destroy</strong>'
     else:
-        title = 'Phishing report archive on X | PhishDestroy'
+        title = 'Phishing reports from @CarlyGriggs13 | PhishDestroy'
         desc = 'Search 163,921 historical X posts from @CarlyGriggs13. Browse urlscan screenshots, trace domain mentions and download the data in TXT, CSV or JSONL.'
         headline = 'Phishing reports.'
         subhead = 'See what we saw.'
@@ -188,7 +188,6 @@ def landing(section, ds):
 for section, ds in zip(SECTIONS, datasets):
     landing(section, ds)
 save('datasets.json',dump(catalog))
-save('assets/mark.svg',LOGO.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" ').replace('<path','<rect width="36" height="36" rx="9" fill="#255ff3" stroke="none"/><path'))
 
 
 

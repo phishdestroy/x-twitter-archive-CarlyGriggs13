@@ -14,7 +14,9 @@ FILES = {'index.html','reader.js','reader.css','archive/manifest.js','archive/ga
          'archive/domains.txt','archive/domains.csv.zip','archive/screenshots.txt.gz',
          'archive/posts.jsonl.gz','archive/SHA256SUMS','web/index.html','web/pages.css','web/pages.js','sitemap.xml'}
 FILES.update({'data/index.html','data/domains.txt.gz','data/SHA256SUMS','web/directory.html','assets/archive-share.png',
-              'assets/mark.svg','datasets.json','llms.txt'})
+              'assets/mark.svg','datasets.json','llms.txt','favicon.ico','site.webmanifest',
+              'assets/favicon-32.png','assets/apple-touch-icon.png','assets/icon-192.png',
+              'assets/icon-512.png','assets/maskable-512.png'})
 FILES.update('phish-destroy/'+name for name in (
     'index.html','archive/manifest.js','archive/posts.jsonl.gz','archive/domains.txt',
     'archive/screenshots.txt.gz','archive/SHA256SUMS'))
@@ -43,6 +45,8 @@ class Reader(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         mime = 'application/gzip' if target.suffix == '.gz' else mimetypes.guess_type(target)[0]
+        if target.suffix == '.webmanifest':
+            mime = 'application/manifest+json'
         self.send_response(200)
         self.send_header('Content-Type', mime or 'application/octet-stream')
         self.send_header('Content-Length', str(target.stat().st_size))

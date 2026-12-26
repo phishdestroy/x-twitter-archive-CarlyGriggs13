@@ -7,6 +7,7 @@ import subprocess
 import zipfile
 from html import escape, unescape
 from pathlib import Path
+from icons import icon_links
 
 ROOT=Path(__file__).resolve().parents[1]
 WEB=ROOT/'web'
@@ -88,6 +89,7 @@ for n,rows in enumerate(groups,1):
 <title>PhishDestroy · Phishing reports {n} · {preview[:66]}</title>
 <meta name="description" content="Archive page {n}. Historical reports including {preview[:130]}.">
 <meta name="referrer" content="no-referrer"><link rel="canonical" href="{canonical}">
+{icon_links("../")}
 <link rel="stylesheet" href="../reader.css"><link rel="stylesheet" href="pages.css"><script defer src="pages.js"></script></head>
 <body><header><nav class="bound"><a class="brand" href="../index.html">PhishDestroy</a><a href="../index.html#view=domains">Domains</a><a href="../index.html#view=posts">Posts</a><a href="../index.html">Search &amp; export ↗</a></nav></header>
 <main class="bound"><h1>Report archive · {n} / {count}</h1>{nav}<section>{body}</section>{nav}</main></body></html>'''
