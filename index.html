@@ -1,13 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PhishDestroy · @CarlyGriggs13 Twitter archive</title>
-  <meta name="description" content="Search PhishDestroy's @CarlyGriggs13 posts, replies and reposts by domain, text or date. Download the historical records for research.">
+  <title>Phishing screenshots &amp; domain reports · PhishDestroy Twitter archive</title>
+  <meta property="og:title" content="PhishDestroy · Phishing screenshots and domain reports">
+  <meta property="og:description" content="Explore screenshots, domain timelines and 163,921 posts from the @CarlyGriggs13 archive.">
+  <meta property="og:type" content="website">
+  <meta name="description" content="Browse archived urlscan screenshots and search PhishDestroy's @CarlyGriggs13 posts, replies and reposts by domain, text or date. Download the historical records for research.">
   <meta name="referrer" content="no-referrer">
   <link rel="stylesheet" href="reader.css">
   <script defer src="archive/manifest.js"></script>
+  <script defer src="archive/gallery.js"></script>
   <script defer src="reader.js"></script>
 </head>
 <body>
@@ -20,6 +24,10 @@
 <header>
   <nav class="bound">
     <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 32 7v10c0 8-8 14-14 17C12 31 4 25 4 17V7Z"/><circle cx="21" cy="11" r="3"/><path d="M21 14v6a5 5 0 0 1-10 0v-4l4 3"/></svg>PhishDestroy</a>
+    <button id="theme" aria-label="Switch color theme" title="Switch color theme">☀</button>
+    <a class="channel" href="https://t.me/destroy_phish">Telegram</a>
+    <a class="channel" href="https://x.com/Phish_Destroy">X</a>
+    <a class="channel" href="https://mastodon.social/@phishdestroy">Mastodon</a>
     <button class="link" id="about">About<span> the archive</span></button>
     <a href="https://github.com/phishdestroy/x-twitter-archive-CarlyGriggs13">GitHub <svg><use href="#arrow"/></svg></a>
     <button class="solid" id="get"><svg><use href="#download"/></svg> Download<span> data</span></button>
@@ -38,8 +46,14 @@
   </div>
 </header>
 <main class="bound">
+  <div id="modes" role="group" aria-label="Browse by">
+    <button data-view="gallery" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Screenshots</button>
+    <button data-view="posts" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg> Posts</button>
+    <button data-view="domains" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Domains</button>
+  </div>
   <form id="filters">
     <div class="query"><label><svg><use href="#search"/></svg><input id="q" name="q" type="search" maxlength="300" aria-label="Search archive" placeholder="Domain, keyword, #tag or post ID" autocomplete="off"></label><button class="solid">Search</button></div>
+    <button id="expand" type="button" aria-expanded="false">Filters</button>
     <div class="options">
       <label>Type<select id="type" name="type"><option value="">All records</option><option value="post">Posts</option><option value="reply">Replies</option><option value="repost">Reposts</option><option value="domain">With domain</option><option value="scan">With urlscan</option></select></label>
       <label>From<input type="date" id="from" name="from"></label>
@@ -53,14 +67,20 @@
     <div class="toolbar">
       <h2 id="count" aria-live="polite"></h2>
       <select id="order" aria-label="Sort by date"><option value="">Newest first</option><option value="old">Oldest first</option></select>
-      <button class="link" id="export"><svg><use href="#download"/></svg> Export CSV</button>
+      <button class="link" id="export"><svg><use href="#download"/></svg> Export ▾</button>
     </div>
     <div id="status" role="status" hidden></div>
+    <p id="explain"></p>
     <div id="list"></div>
-    <div id="pager" hidden><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+    <div id="pager" hidden><button id="prev">← Previous</button><form id="jump"><input aria-label="Page number" id="pageNumber" type="number" min="1" required> <span id="page"></span></form><button id="next">Next →</button></div>
   </section>
 </main>
-<footer class="bound">Historical reports · Dates in UTC · Reported sites may be unsafe. <a href="web/">Older screenshot index <svg><use href="#arrow"/></svg></a></footer>
+<footer class="bound">Historical reports · Dates in UTC · Reported sites may be unsafe. <a href="web/page1.html">Browse numbered pages <svg><use href="#arrow"/></svg></a></footer>
+<dialog id="zoom" aria-label="Screenshot viewer">
+  <div class="zoom-head"><strong id="zoom-title"></strong><form method="dialog"><button aria-label="Close">×</button></form></div>
+  <div id="zoom-image"></div>
+  <div class="zoom-footer"><button id="backShot">← Prev</button><a id="zoom-link" target="_blank" rel="noopener noreferrer">urlscan report ↗</a><button id="nextShot">Next →</button></div>
+</dialog>
 <dialog id="story">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <div class="label">From PhishDestroy</div>
@@ -72,6 +92,16 @@
   <p>If you ever needed a report from <strong>@CarlyGriggs13</strong> or wanted the data for research, here it is. Search a domain, check when we reported it or take the whole dataset. No X account required.</p>
   <a href="https://mastodon.social/@phishdestroy">PhishDestroy on Mastodon ↗</a>
 </dialog>
+<dialog id="formats">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="label">Export results</div>
+  <h2 id="exportTitle"></h2>
+  <p id="exportHint"></p>
+  <button data-format="csv">CSV · Spreadsheet</button>
+  <button data-format="json">JSON · Array</button>
+  <button data-format="jsonl">JSONL · One entry per line</button>
+  <button data-format="txt">TXT · Plain text</button>
+</dialog>
 <dialog id="downloads">
   <form method="dialog"><button aria-label="Close">×</button></form>
   <div class="label">Research files</div>
@@ -80,7 +110,8 @@
   <a class="solid" id="raw" href="archive/posts.jsonl.gz" download="posts.jsonl.gz">JSONL · gzip · 14.8 MB</a>
   <button id="csv">All records · CSV</button>
   <button id="domains">Unique domains with dates · CSV</button>
-  <p>CSV files are built on this device. Use Export CSV above the results to save a filtered selection.</p>
+  <button id="hostnames">Domain names · TXT</button>
+  <p>Use Export above the results to download every match across pages in CSV, JSON, JSONL or plain text.</p>
   <a href="archive/SHA256SUMS">SHA-256 checksum</a> · <a href="https://github.com/phishdestroy/x-twitter-archive-CarlyGriggs13#data-guide">Field guide</a>
 </dialog>
 <template id="entry">

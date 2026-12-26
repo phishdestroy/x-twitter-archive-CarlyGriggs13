@@ -4,7 +4,11 @@
 
 **[Search the archive](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/)** &nbsp; · &nbsp; [Download JSONL, gzip, 14.8 MB](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/posts.jsonl.gz) &nbsp; · &nbsp; [SHA-256](archive/SHA256SUMS) &nbsp; · &nbsp; [Data guide](#data-guide)
 
-Looking for a report we posted years ago? Enter a domain, a hashtag or a post ID. Select a month on the chart to narrow the results. Open a record to see the original text and, where available, its urlscan report. You can export the results as CSV without signing in to X.
+Looking for a report we posted years ago? Enter a domain, a hashtag or a post ID. Select a month on the chart to narrow the results. Open a record to see the original text and, where available, its urlscan report. Download the matching rows in CSV, JSON, JSONL or TXT. No X account required.
+
+**[Screenshots](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/) · [Posts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts) · [Domains](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains) · [Numbered pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html)**
+
+The gallery indexes 155,282 distinct urlscan references. It includes 155,015 unique report IDs from the main URL field and 267 additional references from post text and earlier collections. Images load directly from urlscan.io as you browse, so your browser contacts that service. Some historical images may be unavailable. Select a screenshot to enlarge it and use the arrow keys to move between images on the page. A screenshot is a record of a past scan.
 
 ## Three approvals later
 
@@ -40,9 +44,9 @@ The new download contains post fields only. It excludes direct messages, deleted
 
 ## Data guide
 
-- **Spreadsheets** — In [the reader](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/), choose **Download data → All records** or **Unique domains with dates**. **Export CSV** saves all matching rows across pages. CSV uses UTF-8 with a BOM, and prefixes long numeric IDs and potential formula cells with an apostrophe.
+- **Spreadsheets** — In [the reader](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/), choose **Download data → All records** or **Unique domains with dates**. **Export** saves all matching rows across pages. Gallery exports include PNG links. TXT contains one image URL or one domain per line in the respective views. CSV uses UTF-8 with a BOM, and prefixes long numeric IDs and potential formula cells with an apostrophe.
 - **Research** — [posts.jsonl.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/posts.jsonl.gz) contains one UTF-8 JSON object per line, newest first. IDs are strings. Use this version for the published text without spreadsheet escaping.
-- **Offline** — Open `index.html` in a recent browser and choose `archive/posts.jsonl.gz` when prompted. The file stays on your device. The first 20 records are available immediately.
+- **Offline** — Open `index.html` in a recent browser and choose `archive/posts.jsonl.gz` when prompted. The file stays on your device. The first page is available immediately. Remote screenshots still require an internet connection.
 
 | Field | Meaning |
 | --- | --- |
@@ -54,7 +58,7 @@ The new download contains post fields only. It excludes direct messages, deleted
 | `reply_to` | Parent post ID when supplied |
 | `media_count` | Number of media entries listed by X |
 
-Missing string fields are empty. The domain CSV gives the record count and earliest and latest UTC timestamps for each extracted name. It counts mentions in records, including reposts.
+Missing string fields are empty. The domain CSV gives the record count and earliest and latest UTC mention timestamps for each extracted name. Only one post explicitly states both registrar and registration date. These are attributed to that post and have not been verified against registry records. Empty fields indicate missing information. Mentions of registrars are not used as proof. It counts mentions in records, including reposts.
 
 <details>
 <summary><strong>Read the compressed data with Python</strong></summary>
@@ -80,7 +84,11 @@ Use Python 3.10 or later. Keep the original unpacked X export outside the reposi
 ```sh
 python tools/build.py "/path/to/unpacked-x-export"
 python tools/verify.py
+python tools/gallery.py
+python tools/pages.py
 ```
+
+The static pages use the original repository history at commit 87cca1e to preserve all 80,405 older card IDs. Run the scripts from the repository root. For local preview, run `python tools/preview.py` and open http://127.0.0.1:18746/. The optional `--export` argument takes the original export folder. It lets the local reader display the X attachment with a separate label if a report image fails to load. X attachments can differ from urlscan screenshots.
 
 The builder checks the handle, rejects duplicate or missing IDs and reads only the account handle, tweet headers and tweet parts. It writes the gzip file, checksum and summary with a 20-row preview. The browser fetches the compressed file when needed and creates CSV downloads locally. Review the generated files and update the snapshot counts before publishing another export.
 
@@ -91,6 +99,6 @@ The builder checks the handle, rejects duplicate or missing IDs and reads only t
 
 These historical files predate the X export and may overlap. They remain available for old links and comparisons.
 
-[Earlier screenshot index](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/) · [CSV sample](CarlyGriggs13_tweets.csv) · [Domain list](domains.json) · [Wayback references](webarchive.json) · [Screenshot references](tweets_with_screenshots.txt) · [Tweet log](tweetfeed) · [Account screenshot](screen.png) · [Activity screenshot](screen2.png) · [Previous profile mirror](https://vanlett1.net/Phish_Destroy)
+[Preserved report pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html) · [CSV sample](CarlyGriggs13_tweets.csv) · [Domain list](domains.json) · [Wayback references](webarchive.json) · [Screenshot references](tweets_with_screenshots.txt) · [Tweet log](tweetfeed) · [Account screenshot](screen.png) · [Activity screenshot](screen2.png) · [Previous profile mirror](https://vanlett1.net/Phish_Destroy)
 
 </details>

@@ -4,7 +4,7 @@ const source = 'archive/posts.jsonl.gz';
 const el = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('en-US');
 if (innerWidth < 500) el('q').placeholder = 'Domain, text or ID';
-const size = archive.preview.length;
+const size = 18;
 const offline = location.protocol === 'file:';
 const dateLabel = new Intl.DateTimeFormat('en-GB', {year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
 const yieldUI = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -48,7 +48,7 @@ function entry(r) {
   actions.append(link('Original on X ↗','https://x.com/CarlyGriggs13/status/' + r.id));
   if (r.reply_to) actions.append(link('Parent on X ↗','https://x.com/i/status/' + r.reply_to));
   const share = new URL(location.href);
-  share.hash = new URLSearchParams({q:r.id});
+  share.hash = new URLSearchParams({view:'posts',q:r.id});
   const permalink = link('Archive link ↗',share.href);
   actions.append(permalink);
   return node;
@@ -81,6 +81,7 @@ async function load() {
 }
 function state() {
   const params = new URLSearchParams();
+  if(view!=='gallery'||el('q').value) params.set('view',view);
   for (const id of ['q','type','from','to']) params.set(id,el(id).value);
   params.set('sort',el('order').value);
   if (page > 1) params.set('page',page);
@@ -89,6 +90,7 @@ function state() {
 }
 function restore() {
   const params = new URLSearchParams(location.hash.slice(1));
+  changeMode(params.get('view') || (params.get('q') ? 'posts' : 'gallery'));
   for (const field of ['q','from','to','type']) el(field).value = params.get(field) || '';
   el('order').value = params.get('sort') === 'old' ? 'old' : '';
   page = Math.max(1,parseInt(params.get('page'),10)||1);
@@ -117,30 +119,193 @@ function chart() {
     };
   }
 }
-function render() {
-  const total = matches ? matches.length : archive.total;
-  const pages = Math.ceil(total/size);
-  page = Math.max(1,Math.min(pages,page));
-  const start = (page-1)*size;
-  const nodes = [];
-  for (let i=start; i<Math.min(total,start+size);i++) {
-    nodes.push(entry(matches ? data(matches[i]) : data ? data(i) : archive.preview[i]));
+
+let view = 'gallery', domainRows, visible = [], currentShot = 0;
+const modeTypes = {
+  gallery: [['','All sources'],['x','X archive'],['extra','Other references']],
+  posts: [...el('type').options].map(o=>[o.value,o.text]),
+  domains: [['','All domains'],['repeated','Multiple mentions'],['registrar','Registrar stated']]
+};
+const domainFields = ['domain','records','first_mention_utc','last_mention_utc','registrar_as_posted','registered_utc_as_posted','source_post_id'];
+function changeMode(mode) {
+  view = Object.hasOwn(modeTypes,mode) ? mode : 'gallery';
+  el('type').replaceChildren(...modeTypes[view].map(([value,title])=>new Option(title,value)));
+  for (const button of el('modes').children) button.setAttribute('aria-pressed',String(button.dataset.view===view));
+  el('list').className = view;
+  el('q').placeholder = view==='domains' ? 'Domain or registrar' : innerWidth<500 ? 'Domain, text or ID' : 'Domain, keyword, #tag or ID';
+  el('explain').textContent = view==='domains' ? 'Dates show the first and last post in this archive. Registration details are shown only when stated in a post. Date filters use the last mention.' :
+    view==='gallery' ? 'Snapshots load from urlscan.io as you scroll. Dates refer to posts. Select an image to enlarge it.' : '';
+}
+function element(tag,cls,text) {
+  const e=document.createElement(tag);
+  if(cls) e.className=cls;
+  if(text!==undefined) e.textContent=text;
+  return e;
+}
+function scanId(r) {return r.urlscan.split('/')[4];}
+function png(r) {return 'https://urlscan.io/screenshots/'+scanId(r)+'.png';}
+function label(r) {return r.domain ? r.domain.replaceAll('.','[.]') : 'Scan '+scanId(r).slice(0,8);}
+function picture(r,full=false) {
+  const wrap=element('span','picture');
+  const img=element('img');
+  img.alt='Archived screenshot · '+label(r);
+  img.loading=full?'eager':'lazy';
+  img.decoding='async';
+  img.referrerPolicy='no-referrer';
+  const badge=element('span','badge','urlscan');
+  let local=false;
+  img.onerror=()=>{
+    if(!local && r.id && location.hostname==='127.0.0.1') {
+      local=true;
+      badge.textContent='X attachment';
+      img.src='attachment/'+r.id;
+    } else {
+      wrap.replaceChildren(element('span','unavailable','Screenshot unavailable · Open report below'));
+    }
+  };
+  img.src=png(r);
+  wrap.append(img,badge);
+  return wrap;
+}
+function zoom(i) {
+  const r=visible[i];
+  if(!r) return;
+  currentShot=i;
+  el('zoom-image').replaceChildren(picture(r,true));
+  el('zoom-title').textContent=label(r)+' · '+(i+1)+' / '+visible.length;
+  el('zoom-link').href=r.urlscan;
+  el('backShot').disabled=!i;
+  el('nextShot').disabled=i+1===visible.length;
+  if(!el('zoom').open) el('zoom').showModal();
+}
+function selectPosts(query) {
+  changeMode('posts');
+  el('q').value=query;
+  el('from').value=el('to').value=el('order').value='';
+  search().then(()=> {
+    el('results').scrollIntoView();
+    if(matches?.length===1) el('list').firstElementChild.open=true;
+  });
+}
+function card(r,i) {
+  const article=element('article','card');
+  const photo=element('button','photo');
+  photo.setAttribute('aria-label','Enlarge '+label(r));
+  photo.append(picture(r));
+  photo.onclick=()=>zoom(i);
+  const info=element('div','info');
+  const title=element('h3','',label(r));
+  const date=element('time','',r.created_utc ? dateLabel.format(new Date(r.created_utc))+' · '+r.created_utc.slice(11,16)+' UTC' : 'Additional archive reference');
+  if(r.created_utc) date.dateTime=r.created_utc;
+  const tags=element('div','tags');
+  const mentions=element('div','tags mentions');
+  for(const word of [...new Set(r.text.match(/[#@][\p{L}\p{N}_]+/gu)||[])]) {
+    const tag=element('button','',word);
+    tag.onclick=()=>{el('q').value=word; search();};
+    (word.startsWith('@')?mentions:tags).append(tag);
   }
-  el('list').replaceChildren(...nodes);
-  el('count').textContent = fmt(total) + (total===1 ? ' record' : ' records');
-  el('pager').hidden = pages<=1;
-  el('page').textContent = fmt(page)+' / '+fmt(pages);
-  el('prev').disabled = page<=1;
-  el('next').disabled = page>=pages;
-  el('export').disabled = !total;
-  showStatus(total ? '' : 'No records found. Try a shorter term or reset the filters.');
-  const startMonth = el('from').value.slice(0,7), endMonth = el('to').value.slice(0,7);
-  for (const bar of el('bars').children) {
-    const k = bar.dataset.month;
-    bar.className = (startMonth && k < startMonth || endMonth && k > endMonth) ? 'dim' :
-      startMonth || endMonth ? 'selected' : '';
+  const actions=element('div','cardlinks');
+  actions.append(link('urlscan ↗',r.urlscan),link('PNG ↗',png(r)));
+  if(r.id) {
+    const button=element('button','link','View post');
+    button.onclick=()=>selectPosts(r.id);
+    actions.append(button);
+  }
+  const top=element('div','cardtitle');
+  const id=element('small','',r.id?'ID '+r.id:'Scan '+scanId(r));
+  top.append(title,date,id);
+  if(tags.childElementCount) info.append(tags);
+  if(mentions.childElementCount) info.append(mentions);
+  const share=element('button','link','Copy link');
+  share.onclick=async()=>{
+    const u=new URL(location.href);
+    u.hash=new URLSearchParams({view:'gallery',q:scanId(r)});
+    try {await navigator.clipboard.writeText(u.href);share.textContent='Copied';}
+    catch {window.prompt('Archive link',u.href);}
+  };
+  actions.append(share);
+  info.append(actions);
+  article.append(top,photo,info);
+  return article;
+}
+function table(rows) {
+  const grid=element('table');
+  const head=grid.createTHead().insertRow();
+  const cols=['Domain','Posts','First mention','Last mention','Registrar','Registered'];
+  for(const title of cols) head.append(element('th','',title));
+  const body=grid.createTBody();
+  for(const [name,count,first,last,registrar,created,id] of rows) {
+    const tr=body.insertRow();
+    const values=[name.replaceAll('.','[.]'),count,first.slice(0,10),last.slice(0,10),registrar||'—',created.slice(0,10)||'—'];
+    values.forEach((v,i)=>{
+      const cell=tr.insertCell();
+      cell.dataset.label=cols[i];
+      if(!i || i===4 && id) {
+        const b=element('button','link',v);
+        b.onclick=()=>selectPosts(i?id:name);
+        cell.append(b);
+      } else cell.textContent=v;
+    });
+  }
+  return grid;
+}
+async function indexDomains() {
+  if(domainRows) return;
+  const byName=new Map();
+  for(let i=0;i<archive.total;i++) {
+    if(!(i%10000)) {showStatus('Grouping domain mentions…');await yieldUI();}
+    const r=data(i);
+    if(!r.domain) continue;
+    let row=byName.get(r.domain);
+    if(!row) {
+      row=[r.domain,0,r.created_utc,r.created_utc,...(gallery.notes[r.domain]||['','',''])];
+      byName.set(r.domain,row);
+    }
+    row[1]++;
+    row[2]=r.created_utc;
+  }
+  domainRows=[...byName.values()];
+}
+function getRow(i,mode=view) {
+  if(mode==='domains') return domainRows[i];
+  if(i<0) {
+    const [key,domain]=gallery.extra[-i-1];
+    return {domain,urlscan:'https://urlscan.io/result/'+key+'/',text:'',created_utc:'',id:''};
+  }
+  return data ? data(i) : archive.preview[i];
+}
+function count() {return matches?.length ?? (view==='gallery'?gallery.total:archive.total);}
+function render() {
+  const total=count(), pages=Math.ceil(total/size);
+  page=Math.max(1,Math.min(pages,page));
+  const start=(page-1)*size;
+  visible=[];
+  if(view==='gallery' && !matches) {
+    const seen=new Set();
+    for(const r of archive.preview) {
+      if(r.urlscan && !seen.has(r.urlscan)) visible.push(r);
+      seen.add(r.urlscan);
+    }
+    visible=visible.slice(0,size);
+  } else {
+    for(let i=start;i<Math.min(total,start+size);i++) visible.push(getRow(matches?matches[i]:i));
+  }
+  if(view==='domains' && total) el('list').replaceChildren(table(visible));
+  else el('list').replaceChildren(...visible.map(view==='gallery'?card:entry));
+  const noun=view==='gallery'?'screenshot':view==='domains'?'domain':'record';
+  el('count').textContent=fmt(total)+' '+noun+(total===1?'':'s');
+  el('pager').hidden=pages<=1;
+  el('pageNumber').value=page;
+  el('pageNumber').max=pages||1;
+  el('page').textContent='/ '+fmt(pages);
+  showStatus(total?'':'No matches. Try a shorter term or reset the filters.');
+  const startMonth=el('from').value.slice(0,7),endMonth=el('to').value.slice(0,7);
+  for(const bar of el('bars').children) {
+    const k=bar.dataset.month;
+    bar.className=(startMonth && k<startMonth || endMonth && k>endMonth)?'dim':startMonth||endMonth?'selected':'';
   }
 }
+
 async function run(task) {
   if (busy) return;
   busy = true;
@@ -154,7 +319,7 @@ async function run(task) {
   } finally {
     controls.forEach(control => control.disabled = false);
     busy = false;
-    const total = matches ? matches.length : archive.total;
+    const total = count();
     el('prev').disabled = page<=1;
     el('next').disabled = page>=Math.ceil(total/size);
     el('export').disabled = !total;
@@ -162,48 +327,67 @@ async function run(task) {
 }
 function updateHash() {
   const hash = state().toString();
-  if (hash !== location.hash.slice(1)) history.pushState(null,'',hash ? '#'+hash : location.href.split('#')[0]);
+  if (hash !== location.hash.slice(1)) history.pushState(null,'',location.href.split('#')[0]+(hash?'#'+hash:''));
 }
-function search(target = 1, reuse = false, save = true) {
-  if (!el('filters').reportValidity()) return;
-  const from = el('from').value, to = el('to').value;
-  if (from && to && from > to) return showStatus('The start date must be on or before the end date.');
-  const query = el('q').value.trim().toLowerCase().replaceAll('[.]','.');
-  const type = el('type').value, old = el('order').value;
-  const filtered = !!(query || type || old || from || to);
-  if (reuse && ['q','type','from','to'].some(id => el(id).value !== (new URLSearchParams(location.hash.slice(1)).get(id) || ''))) {
-    reuse = false;
-    target = 1;
-  }
-  return run(async () => {
-    if (filtered || target > 1 || (offline && el('file').files.length)) await load();
-    if (!reuse) {
+
+function changed() {
+  const params=new URLSearchParams(location.hash.slice(1));
+  return ['q','type','from','to','order'].some(id=>el(id).value!==(params.get(id==='order'?'sort':id)||''));
+}
+async function search(target=1,reuse=false,save=true,force=false) {
+  if(!el('filters').reportValidity()) return;
+  const from=el('from').value,to=el('to').value;
+  if(from&&to&&from>to) return showStatus('The start date must be on or before the end date.');
+  const query=el('q').value.trim().toLowerCase().replaceAll('[.]','.');
+  const type=el('type').value,old=el('order').value;
+  if(reuse&&changed()) {reuse=false;target=1;}
+  const filtered=!!(query||type||old||from||to);
+  await run(async()=>{
+    if(filtered||(target>1||force)||view==='domains'||(offline&&el('file').files.length)) await load();
+    if(!reuse || view==='gallery'&&!matches&&(target>1||force)) {
       let found;
-      if (filtered) {
-        found = [];
-        for (let i=0; i<archive.total; i++) {
-          if (i%5000===0) {
-            showStatus('Searching… '+Math.floor(i/archive.total*100)+'%');
-            await yieldUI();
-          }
-          const r = data(i);
-          if (type && !(type==='domain' ? r.domain : type==='scan' ? r.urlscan : r.type===type)) continue;
-          const day = r.created_utc.slice(0,10);
-          if (from && day<from || to && day>to) continue;
-          if (query && !(r.domain.includes(query) || r.id.includes(query) ||
-              r.urlscan.toLowerCase().includes(query) || r.text.toLowerCase().replaceAll('[.]','.').includes(query))) continue;
+      if(view==='domains') {
+        await indexDomains();
+        found=[];
+        domainRows.forEach(([name,n,,last,reg],i)=>{
+          const day=last.slice(0,10);
+          if(type==='registrar'&&!reg||type==='repeated'&&n<2) return;
+          if(from&&day<from||to&&day>to) return;
+          if(!query||name.includes(query)||reg.toLowerCase().includes(query)) found.push(i);
+        });
+      } else if(filtered||view==='gallery'&&(target>1||force)) {
+        found=[];
+        const seen=new Set();
+        const start=type==='extra'?archive.total:0;
+        for(let i=start;i<archive.total;i++) {
+          if(!(i%8000)) {showStatus('Searching… '+Math.floor(i/archive.total*100)+'%');await yieldUI();}
+          const r=data(i);
+          if(view==='gallery') {
+            if(!r.urlscan||seen.has(r.urlscan)) continue;
+          } else if(type&&!(type==='domain'?r.domain:type==='scan'?r.urlscan:r.type===type)) continue;
+          const day=r.created_utc.slice(0,10);
+          if(from&&day<from||to&&day>to) continue;
+          if(query&&!(r.domain.includes(query)||r.id.includes(query)||r.urlscan.toLowerCase().includes(query)||
+            r.text.toLowerCase().replaceAll('[.]','.').includes(query))) continue;
+          if(view==='gallery') seen.add(r.urlscan);
           found.push(i);
         }
-        if (old) found.reverse();
       }
-      matches = found;
+      if(found&&old) found.reverse();
+      if(found&&view==='gallery'&&type!=='x'&&!from&&!to) {
+        gallery.extra.forEach(([key,name],i)=>{
+          if(!query||key.includes(query)||name.includes(query)) found.push(-1-i);
+        });
+      }
+      matches=found;
     }
-    page = target;
+    page=target;
     render();
-    if (reuse || window.innerWidth < 720 && filtered) el('results').scrollIntoView();
-    if (save) updateHash();
+    if(reuse||window.innerWidth<720&&filtered) el('results').scrollIntoView();
+    if(save) updateHash();
   });
 }
+
 function csvRow(values) {
   return values.map(v => {
     let s = String(v);
@@ -211,43 +395,54 @@ function csvRow(values) {
     return '"' + s.replaceAll('"','""') + '"';
   }).join(',')+'\r\n';
 }
-function downloadCsv(mode) {
+
+async function downloadCsv(mode,ext='csv') {
   el('downloads').close();
-  run(async () => {
+  el('formats').close();
+  if(mode==='selection'&&changed()) {
+    await search();
+    if(changed()||!count()) return;
+  }
+  if(mode==='selection'&&view==='gallery'&&!matches) {
+    await search(page,false,false,true);
+    if(!matches) return;
+  }
+  run(async()=>{
     await load();
-    const selected = mode==='selection' ? matches : null;
-    const total = selected ? selected.length : archive.total;
-    const domains = new Map();
-    const chunks = ['\uFEFF',csvRow(mode==='domains' ? ['domain','records','first_utc','last_utc'] : archive.fields)];
-    let buffer = '';
-    for (let i=0;i<total;i++) {
-      if (i%4000===0) {
-        showStatus('Building CSV… '+Math.floor(i/total*100)+'%');
+    const selection=mode==='selection';
+    const format=selection?view:mode;
+    if(format==='domains') await indexDomains();
+    const selected=selection?matches:null;
+    const total=selected?selected.length:format==='domains'?domainRows.length:archive.total;
+    const fields=format==='domains'?domainFields:format==='gallery'?['domain','post_utc','post_id','urlscan','screenshot']:archive.fields;
+    const chunks=ext==='csv'?['\uFEFF',csvRow(fields)]:[ext==='json'?'[\n':''];
+    let buffer='';
+    for(let i=0;i<total;i++) {
+      if(i%4000===0) {
+        showStatus('Building '+ext.toUpperCase()+'… '+Math.floor(i/total*100)+'%');
         chunks.push(new Blob([buffer]));
-        buffer = '';
+        buffer='';
         await yieldUI();
       }
-      const r = data(selected ? selected[i] : i);
-      if (mode==='domains') {
-        if (!r.domain) continue;
-        const dates = domains.get(r.domain) || [0,r.created_utc,r.created_utc];
-        dates[0]++;
-        dates[1] = r.created_utc;
-        domains.set(r.domain,dates);
-      } else buffer += csvRow(archive.fields.map(field=>r[field]));
+      const r=getRow(selected?selected[i]:i,format);
+      const values=format==='domains'?r:format==='gallery'?[r.domain,r.created_utc,r.id,r.urlscan,png(r)]:archive.fields.map(field=>r[field]);
+      if(ext==='csv') buffer+=csvRow(values);
+      else if(ext==='txt') {
+        if(format==='posts') buffer+=r.created_utc+' · '+r.id+'\r\n'+r.text+'\r\n\r\n';
+        else buffer+=(format==='domains'?r[0]:png(r))+'\r\n';
+      } else {
+        if(ext==='json'&&i) buffer+=',\n';
+        buffer+=JSON.stringify(Object.fromEntries(fields.map((field,k)=>[field,values[k]])))+(ext==='jsonl'?'\n':'');
+      }
     }
     chunks.push(new Blob([buffer]));
-    if (mode==='domains') {
-      buffer = '';
-      for (const [name,dates] of domains) buffer += csvRow([name,...dates]);
-      chunks.push(new Blob([buffer]));
-    }
-    const a = document.createElement('a');
-    a.download = 'CarlyGriggs13-'+mode+'.csv';
-    a.href = URL.createObjectURL(new Blob(chunks,{type:'text/csv;charset=utf-8'}));
+    if(ext==='json') chunks.push('\n]\n');
+    const a=document.createElement('a');
+    a.download='CarlyGriggs13-'+format+(selection?'-selection':'')+'.'+ext;
+    a.href=URL.createObjectURL(new Blob(chunks,{type:({csv:'text/csv',json:'application/json',jsonl:'application/x-ndjson',txt:'text/plain'})[ext]+';charset=utf-8'}));
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-    showStatus('CSV ready · '+fmt(mode==='domains'?domains.size:total)+' rows');
+    showStatus(ext.toUpperCase()+' ready · '+fmt(total)+' rows');
   });
 }
 
@@ -256,18 +451,43 @@ el('hosts').textContent = fmt(archive.domains);
 el('raw').href = source;
 el('raw').textContent = 'JSONL · gzip · '+(archive.bytes/1e6).toFixed(1)+' MB';
 el('local').hidden = !offline;
-el('file').onchange = () => { data = undefined; search(); };
+el('file').onchange = () => { data = domainRows = undefined; search(); };
 el('about').onclick = () => el('story').showModal();
 el('get').onclick = () => el('downloads').showModal();
 el('csv').onclick = () => downloadCsv('posts');
 el('domains').onclick = () => downloadCsv('domains');
-el('export').onclick = async () => {
-  const params = new URLSearchParams(location.hash.slice(1));
-  if (['q','type','from','to'].some(id => el(id).value !== (params.get(id) || ''))) {
-    await search();
-    if (state().toString() !== location.hash.slice(1) || matches?.length === 0) return;
-  }
-  downloadCsv('selection');
+el('hostnames').onclick=()=>downloadCsv('domains','txt');
+el('export').onclick=async()=>{
+  if(changed()) await search();
+  if(changed()||!count()) return;
+  el('exportTitle').textContent=el('count').textContent;
+  el('exportHint').textContent=view==='gallery'?'Includes direct screenshot links. TXT contains PNG links only.':view==='domains'?'Includes mention dates and reported registration details. TXT contains domain names only.':'Includes the complete text of matching posts. TXT includes dates and IDs.';
+  el('formats').showModal();
+};
+for(const button of document.querySelectorAll('[data-format]')) button.onclick=()=>downloadCsv('selection',button.dataset.format);
+function theme(value) {
+  document.documentElement.dataset.theme=value;
+  el('theme').textContent=value==='night'?'☀':'☾';
+}
+try {theme(localStorage.getItem('color')||'night');} catch {}
+el('theme').onclick=()=>{
+  theme(document.documentElement.dataset.theme==='night'?'day':'night');
+  try {localStorage.setItem('color',document.documentElement.dataset.theme);} catch {}
+};
+el('expand').onclick=()=>{
+  el('expand').setAttribute('aria-expanded',String(el('filters').classList.toggle('expanded')));
+};
+for(const button of el('modes').children) button.onclick=()=>{
+  changeMode(button.dataset.view);
+  el('order').value='';
+  search();
+};
+el('jump').onsubmit=e=>{e.preventDefault();search(+el('pageNumber').value,true);};
+el('backShot').onclick=()=>zoom(currentShot-1);
+el('nextShot').onclick=()=>zoom(currentShot+1);
+el('zoom').onkeydown=e=>{
+  if(e.key==='ArrowLeft') zoom(currentShot-1);
+  if(e.key==='ArrowRight') zoom(currentShot+1);
 };
 el('filters').onsubmit = e => { e.preventDefault(); search(); };
 for (const id of ['from','to']) {
