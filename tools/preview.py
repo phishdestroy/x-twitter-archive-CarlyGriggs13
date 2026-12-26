@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {'index.html','reader.js','reader.css','archive/manifest.js','archive/gallery.js',
+         'archive/domains.txt','archive/domains.csv.zip','archive/screenshots.txt.gz',
          'archive/posts.jsonl.gz','archive/SHA256SUMS','web/index.html','web/pages.css','web/pages.js','sitemap.xml'}
 attachments = {}
 

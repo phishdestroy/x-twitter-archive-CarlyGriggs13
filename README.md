@@ -1,67 +1,83 @@
-# PhishDestroy · @CarlyGriggs13 Twitter archive
+# PhishDestroy · The @CarlyGriggs13 Twitter archive
 
-[![PhishDestroy. Search 163,921 records from November 2022 through February 2026.](assets/archive-readme/timeline.svg)](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/)
+[![Monthly activity from November 2022 to February 2026 · 163,921 records and 139,935 distinct names](assets/archive-readme/timeline.svg)](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/)
 
-**[Search the archive](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/)** &nbsp; · &nbsp; [Download JSONL, gzip, 14.8 MB](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/posts.jsonl.gz) &nbsp; · &nbsp; [SHA-256](archive/SHA256SUMS) &nbsp; · &nbsp; [Data guide](#data-guide)
+**[Get the plain domain list](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.txt)** · [Search posts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts) · [Browse screenshots](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/) · [Look up a domain](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains)
 
-Looking for a report we posted years ago? Enter a domain, a hashtag or a post ID. Select a month on the chart to narrow the results. Open a record to see the original text and, where available, its urlscan report. Download the matching rows in CSV, JSON, JSONL or TXT. No X account required.
+## Three successful appeals. Still locked out.
 
-**[Screenshots](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/) · [Posts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts) · [Domains](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains) · [Numbered pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html)**
+Three times, X’s automated system approved our appeal. Three times, we tried to log in. Same locked account.
 
-The gallery indexes 155,282 distinct urlscan references. It includes 155,015 unique report IDs from the main URL field and 267 additional references from post text and earlier collections. Images load directly from urlscan.io as you browse, so your browser contacts that service. Some historical images may be unavailable. Select a screenshot to enlarge it and use the arrow keys to move between images on the page. A screenshot is a record of a past scan.
+After more than six months, our main account **[@Phish_Destroy](https://x.com/Phish_Destroy)** is finally back. We spent a while asking ourselves whether we still needed Twitter. By the third approval, we were wondering whether Twitter wanted us around.
 
-## Three approvals later
+We do owe X a thank-you. The export finally worked, and we got our **@CarlyGriggs13** posts back.
 
-Three times, X’s automated appeals system told us we’d done nothing wrong. Three times, we tried to log in. Still locked out.
+Here’s what bothers us about leaving this work on a social network. Someone looking into a scam today might need a screenshot we posted two years ago. Whether they can find it shouldn’t depend on whether we can log in.
 
-After more than six months, even our main account, **[@Phish_Destroy](https://x.com/Phish_Destroy)**, is finally back.
+So we’ve put the reports here. You can look up a single name, check when it appeared, or take the whole dataset for your own research. You don’t need an X account.
 
-Do we still need Twitter? Maybe the better question is whether Twitter wants us around.
+## Take the data
 
-We do owe X a thank-you, though. **The export finally worked.** We got our own posts back.
+| What you need | File | Size |
+| --- | --- | ---: |
+| 139,935 distinct names, one per line | [domains.txt](archive/domains.txt) | 2.8 MB |
+| Mention counts, first and last dates, reported registration details where available | [domains.csv.zip](archive/domains.csv.zip) | 2.4 MB |
+| 155,282 distinct urlscan screenshot URLs, one per line | [screenshots.txt.gz](archive/screenshots.txt.gz) | 3.2 MB |
+| 163,921 posts, replies and reposts, newest first | [posts.jsonl.gz](archive/posts.jsonl.gz) | 14.8 MB |
 
-If you’ve been looking for an old **@CarlyGriggs13** report, or if you need the data for research, we can finally share it in a form you can use. Read one post, save a few hundred matching rows, or take the whole archive.
+[Verify the four downloads with SHA-256](archive/SHA256SUMS) · [Open the numbered HTML pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html)
 
-[Appeal history](https://phishdestroy.io/namesilo-killed-our-twitter) · [Mastodon](https://mastodon.social/@phishdestroy) · [Telegram](https://t.me/destroy_phish) · [Current threat feed](https://github.com/phishdestroy/destroylist)
+**Just need the names?** `domains.txt` is sorted, deduplicated and lowercase. It keeps subdomains. Each line contains just the name, without a protocol, path or comment. The file uses ordinary dots. Treat the names as potentially unsafe.
 
-## What’s here
+**Looking for repeat mentions?** Open the CSV and filter `records` above 1. That gives you **13,398 names**. The two mention dates come from posts in this archive. A long gap between them tells you nothing about whether a site stayed online in between.
 
-The December 20, 2026 X export for **@CarlyGriggs13** contained 163,958 distinct records across nine files. We matched every ID against the export’s post headers and excluded 37 records marked as withheld. The remaining **163,921 records** span **November 22, 2022 to February 1, 2026** (UTC). Some months have no records.
+**Please check before blocking.** This list records what appeared in historical posts. Domains can change hands, and some posts quote other accounts. For current reports, see [PhishDestroy’s maintained feed](https://github.com/phishdestroy/destroylist).
 
-| Contents | Count |
-| --- | ---: |
-| Posts | 157,819 |
-| Replies | 57 |
-| Reposts | 6,045 |
-| Records with a recognized urlscan report | 155,535 |
-| Distinct domain names extracted from the text | 139,935 |
+## Find the evidence behind a report
 
-This is a historical snapshot. The account restoration above concerns @Phish_Destroy. The dataset covers @CarlyGriggs13 only. The old 138,000+ figure described publication volume at an earlier point in time.
+- **Screenshots** — Select an image to enlarge it. Use the arrow keys to browse the page, or follow the urlscan link to the report. The browser requests images from urlscan.io. Some may no longer be available.
+- **Posts** — Search for a domain, hashtag, mention or post ID. Both `example.org` and `example[.]org` work. Select a month on the chart to filter by date.
+- **Domains** — Select a name to see matching posts. Choose **Registrar stated** to see the one record that explicitly supplies both registrar and registration date. It’s a repost. We haven’t independently verified that attribution.
+- **Export** — Save all matches across pages as CSV, JSON, JSONL or TXT. TXT gives you names in the domain view, PNG links in the gallery and dated text in the post view.
 
-The new download contains post fields only. It excludes direct messages, deleted posts, account settings, contact lists and media files. Public mentions and shortened links remain in post text. In 23 records we replaced query values for `token` or `session` with `[redacted]`. Some reposts were already truncated in the export.
+## What the archive covers
 
-**Treat addresses as potentially unsafe.** A mention here does not establish a domain’s current status. The reader displays reported domains with `[.]` and leaves post text unlinked. Dataset fields contain plain domain names. X and urlscan links may stop working.
+The data comes from the December 20, 2026 export of **@CarlyGriggs13**. The account that regained access was **@Phish_Destroy**. Its timeline is separate.
+
+We matched all 163,958 IDs in nine export files against X’s post headers. We excluded 37 records marked as withheld. The remaining **157,819 posts, 57 replies and 6,045 reposts** span November 22, 2022 through February 1, 2026 UTC. Some months have no entries.
+
+The export contains 155,535 records with a recognized urlscan link. Several posts point to the same report. The gallery combines 155,015 distinct IDs from that field with 267 additional references from post text and earlier collections.
 
 ## Data guide
 
-- **Spreadsheets** — In [the reader](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/), choose **Download data → All records** or **Unique domains with dates**. **Export** saves all matching rows across pages. Gallery exports include PNG links. TXT contains one image URL or one domain per line in the respective views. CSV uses UTF-8 with a BOM, and prefixes long numeric IDs and potential formula cells with an apostrophe.
-- **Research** — [posts.jsonl.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/posts.jsonl.gz) contains one UTF-8 JSON object per line, newest first. IDs are strings. Use this version for the published text without spreadsheet escaping.
-- **Offline** — Open `index.html` in a recent browser and choose `archive/posts.jsonl.gz` when prompted. The file stays on your device. The first page is available immediately. Remote screenshots still require an internet connection.
+<details>
+<summary><strong>Data fields and limitations</strong></summary>
+
+The JSONL file contains one UTF-8 JSON object per line. IDs are strings. Unavailable string fields are empty.
 
 | Field | Meaning |
 | --- | --- |
-| `id`, `created_utc` | X record ID and UTC time in ISO 8601 |
-| `type` | `repost` for text beginning with `RT @`, otherwise `reply` if a parent ID exists, or `post` |
-| `text` | X’s exported `full_text` with the query redactions described above, including any t.co links |
-| `domain` | First recognized name written with `[.]`, lowercased with ordinary dots. IP addresses and unrecognized patterns are left in text only |
-| `urlscan` | First matching urlscan.io result URL from expanded links |
-| `reply_to` | Parent post ID when supplied |
-| `media_count` | Number of media entries listed by X |
+| `id`, `created_utc` | X record ID and UTC timestamp |
+| `type` | Text starting with `RT @` is classified as a repost. A remaining record with a parent ID is a reply. The rest are posts |
+| `text` | Exported text including shortened links. X truncated some reposts. We masked token or session values in 23 records |
+| `domain` | First recognized name written with `[.]` in the text, normalized to ordinary dots. IP addresses stay in the post text |
+| `urlscan` | First matching urlscan result URL in expanded links |
+| `reply_to`, `media_count` | Parent post ID if supplied and number of media entries listed by X |
 
-Missing string fields are empty. The domain CSV gives the record count and earliest and latest UTC mention timestamps for each extracted name. Only one post explicitly states both registrar and registration date. These are attributed to that post and have not been verified against registry records. Empty fields indicate missing information. Mentions of registrars are not used as proof. It counts mentions in records, including reposts.
+The domain files cover 157,347 records with an extracted name. Three of the extracted names contain underscores. We kept them as written. The CSV counts one occurrence per record, including reposts. The dates `first_mention_utc` and `last_mention_utc` describe the archive. Only `registered_utc_as_posted` refers to registration. Blank fields mean we lack explicit information. An @mention alone doesn’t identify a registrar.
+
+CSV uses UTF-8 with a BOM. We prefix long numeric IDs and potential formula cells with an apostrophe for spreadsheets. The JSONL preserves string IDs without that prefix.
+
+The downloads exclude direct messages, deleted posts, account settings, contacts and media binaries. Public mentions and historical links remain in post text.
+
+</details>
 
 <details>
-<summary><strong>Read the compressed data with Python</strong></summary>
+<summary><strong>Use the files locally</strong></summary>
+
+Open `index.html` in a recent browser and choose `archive/posts.jsonl.gz` when prompted. The file stays on your device. Remote screenshots still require a connection. Alternatively, run `python tools/preview.py` from the repository root and open [the local reader](http://127.0.0.1:18746/).
+
+To check one name in the compressed export with Python, run this from the repository root.
 
 ```python
 import gzip
@@ -79,26 +95,26 @@ with gzip.open("archive/posts.jsonl.gz", "rt", encoding="utf-8") as source:
 <details>
 <summary><strong>Rebuild and verify this snapshot</strong></summary>
 
-Use Python 3.10 or later. Keep the original unpacked X export outside the repository.
+Use Python 3.10 or later and a Git clone containing commit `87cca1e`. Keep the unpacked X export outside the repository. Run these commands from the repository root.
 
 ```sh
 python tools/build.py "/path/to/unpacked-x-export"
-python tools/verify.py
 python tools/gallery.py
+python tools/verify.py
 python tools/pages.py
 ```
 
-The static pages use the original repository history at commit 87cca1e to preserve all 80,405 older card IDs. Run the scripts from the repository root. For local preview, run `python tools/preview.py` and open http://127.0.0.1:18746/. The optional `--export` argument takes the original export folder. It lets the local reader display the X attachment with a separate label if a report image fails to load. X attachments can differ from urlscan screenshots.
-
-The builder checks the handle, rejects duplicate or missing IDs and reads only the account handle, tweet headers and tweet parts. It writes the gzip file, checksum and summary with a 20-row preview. The browser fetches the compressed file when needed and creates CSV downloads locally. Review the generated files and update the snapshot counts before publishing another export.
+The builder checks the account and IDs. The gallery script writes the domain files, screenshot links and checksums. The verifier compares the files with the post data and gallery index. The page generator preserves 80,405 earlier card IDs. The local preview accepts an optional `--export` folder to show X attachments when a remote image fails. The reader labels these separately because the two images can differ.
 
 </details>
 
 <details>
 <summary><strong>Earlier collections and screenshots</strong></summary>
 
-These historical files predate the X export and may overlap. They remain available for old links and comparisons.
+These files predate the full export and overlap with it. For a clean list of names, use [domains.txt](archive/domains.txt) above.
 
-[Preserved report pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html) · [CSV sample](CarlyGriggs13_tweets.csv) · [Domain list](domains.json) · [Wayback references](webarchive.json) · [Screenshot references](tweets_with_screenshots.txt) · [Tweet log](tweetfeed) · [Account screenshot](screen.png) · [Activity screenshot](screen2.png) · [Previous profile mirror](https://vanlett1.net/Phish_Destroy)
+[Earlier CSV](CarlyGriggs13_tweets.csv) · [Legacy URL list](domains.json) · [Wayback references](webarchive.json) · [Screenshot references](tweets_with_screenshots.txt) · [Tweet log](tweetfeed) · [Account screenshot](screen.png) · [Activity screenshot](screen2.png)
 
 </details>
+
+[Appeal history](https://phishdestroy.io/namesilo-killed-our-twitter) · [Mastodon](https://mastodon.social/@phishdestroy) · [Telegram](https://t.me/destroy_phish)

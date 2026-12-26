@@ -456,7 +456,6 @@ el('about').onclick = () => el('story').showModal();
 el('get').onclick = () => el('downloads').showModal();
 el('csv').onclick = () => downloadCsv('posts');
 el('domains').onclick = () => downloadCsv('domains');
-el('hostnames').onclick=()=>downloadCsv('domains','txt');
 el('export').onclick=async()=>{
   if(changed()) await search();
   if(changed()||!count()) return;

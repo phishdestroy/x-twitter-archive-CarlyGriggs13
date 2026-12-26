@@ -1,5 +1,7 @@
 """Collect unique report references from the published snapshot and older collections."""
-import collections
+import hashlib
+import io
+import zipfile
 import csv
 import gzip
 import json
@@ -48,3 +50,41 @@ out = dict(total=len(known)+len(extra), extra=list(extra.items()), notes=notes)
 (ROOT/'archive/gallery.js').write_text('const gallery = '+json.dumps(out, ensure_ascii=False, separators=(',',':'))+';\n',encoding='utf8',newline='\n')
 print('Unique reports',out['total'],'additional references',len(extra),'domain data',len(domains),len(notes))
 print('Unmatched legacy names',sum(not x for x in extra.values()))
+
+
+def write_downloads():
+    directory = ROOT/'archive'
+    names = sorted(domains)
+    (directory/'domains.txt').write_text('\n'.join(names) + '\n', encoding='ascii', newline='\n')
+    fields = ['domain', 'records', 'first_mention_utc', 'last_mention_utc',
+              'registrar_as_posted', 'registered_utc_as_posted', 'source_post_id']
+
+    def cell(value):
+        if isinstance(value, str) and (value.lstrip().startswith(('=', '+', '-', '@'))
+                                       or re.fullmatch(r'\d{15,}', value)):
+            return "'" + value
+        return value
+
+    with zipfile.ZipFile(directory/'domains.csv.zip', 'w') as container:
+        info = zipfile.ZipInfo('domains.csv')
+        info.compress_type = zipfile.ZIP_DEFLATED
+        with container.open(info, 'w') as raw, io.TextIOWrapper(raw, encoding='utf-8-sig', newline='') as stream:
+            writer = csv.writer(stream, quoting=csv.QUOTE_ALL)
+            writer.writerow(fields)
+            for name in names:
+                row = [name, *domains[name], *notes.get(name, ['', '', ''])]
+                writer.writerow(map(cell, row))
+
+    with (directory/'screenshots.txt.gz').open('wb') as raw, gzip.GzipFile(
+            filename='', fileobj=raw, mode='wb', mtime=0, compresslevel=6) as stream:
+        for key in sorted(known | set(extra)):
+            stream.write(f'https://urlscan.io/screenshots/{key}.png\n'.encode('ascii'))
+
+    files = ['posts.jsonl.gz', 'domains.txt', 'domains.csv.zip', 'screenshots.txt.gz']
+    with (directory/'SHA256SUMS').open('w', encoding='ascii', newline='\n') as sums:
+        for name in files:
+            digest = hashlib.sha256((directory/name).read_bytes()).hexdigest()
+            sums.write(f'{digest}  {name}\n')
+
+
+write_downloads()

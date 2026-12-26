@@ -1,0 +1,4 @@
+archive/domains.txt text eol=lf
+archive/SHA256SUMS text eol=lf
+archive/*.gz binary
+archive/*.zip binary
