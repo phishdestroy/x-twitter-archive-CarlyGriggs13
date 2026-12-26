@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="386" viewBox="0 0 1200 386" role="img" aria-labelledby="title desc">
+<title id="title">PhishDestroy · Twitter archive</title>
+<desc id="desc">The @CarlyGriggs13 collection. 163,921 records, 139,935 distinct names and 155,282 urlscan references.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2=".36"><stop stop-color="#0b1222"/><stop offset=".7" stop-color="#10253f"/><stop offset="1" stop-color="#123a51"/></linearGradient>
+  <linearGradient id="ice" x2=".9" y2=".8"><stop stop-color="#a0fff2"/><stop offset=".52" stop-color="#5be9ff"/><stop offset="1" stop-color="#4197ed"/></linearGradient>
+  <linearGradient id="paper" x2=".95" y2="1"><stop stop-color="#224968"/><stop offset="1" stop-color="#12223a"/></linearGradient>
+  <pattern id="dots" width="21" height="21" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#9ddfff" opacity=".19"/></pattern>
+  <clipPath id="frame"><rect width="1200" height="386" rx="22"/></clipPath>
+</defs>
+<g clip-path="url(#frame)">
+  <path fill="url(#sky)" d="M0 0h1200v386H0z"/>
+  <g transform="translate(951 168)">
+    <rect x="-324" y="-260" width="700" height="530" fill="url(#dots)"/>
+    <g stroke="#5cdcf8" fill="none" opacity=".28"><circle r="135" /><circle r="168" stroke-dasharray="3 9"/><circle r="204" /><circle r="251" stroke-dasharray="3 9"/><circle r="303" /></g>
+    <g stroke="#61ebff" opacity=".48"><path d="M-317 0h616M0-239v455M-262-151l524 302M-262 151l524-302" stroke-dasharray="4 8"/></g>
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-107" y="-111" width="213" height="190" rx="18" fill="#183650" stroke="#598fc2" stroke-width="2" transform="rotate(-16) translate(-41 -4)"/>
+      <rect x="-102" y="-105" width="215" height="194" rx="17" fill="#1b495d" stroke="#64eacb" stroke-width="2" transform="rotate(14) translate(32 -7)"/>
+      <g transform="translate(0,10) rotate(-3)">
+      <rect x="-116" y="-109" width="232" height="205" rx="16" fill="url(#paper)" stroke="#6ddff8" stroke-width="2.5"/>
+      <path d="M-115-78h230" stroke="#68a2bc" stroke-width="1.7"/>
+      <circle cx="-96" cy="-93" r="4" fill="#fb89b2"/><circle cx="-82" cy="-93" r="4" fill="#ffd48f"/><circle cx="-68" cy="-93" r="4" fill="#65ebd8"/>
+      <path d="M-94-38v-19h19M75-57h19v19M-94 42v19h19M94 42v19H75" fill="none" stroke="#578aa8" stroke-width="3"/>
+      <path d="M0-61 56-41V0Q53 45 0 70Q-53 45-56 0V-41Z" fill="#102139" stroke="url(#ice)" stroke-width="5"/>
+      <g fill="none" stroke="url(#ice)" stroke-width="8"><circle cx="11" cy="-28" r="9"/><path d="M11-18V12a19 19 0 0 1-38 0V-5l13 12"/></g>
+      </g>
+      <g fill="#69f8dd"><circle cx="-177" cy="-102" r="5"/><circle cx="168" cy="-9" r="5"/><circle cx="146" cy="84" r="5"/></g>
+      <path stroke="#ff91b6" stroke-width="3" d="M-212 88l12 12m0-12-12 12M152-124l12 12m0-12-12 12"/>
+    </g>
+  </g>
+  <g font-family="Segoe UI,Arial,sans-serif" font-weight="700">
+    <g transform="translate(56 63)">
+      <text font-family="Consolas,monospace" font-size="21" letter-spacing="3" fill="#73f3da">PHISHDESTROY</text>
+      <text y="95" font-size="81" letter-spacing="-3" fill="#f5faff">Twitter archive</text>
+      <text y="151" font-size="30" fill="#6de8ff">@CarlyGriggs13</text>
+      <text y="195" font-weight="400" font-size="24" fill="#c2d3e8">22 Nov 2022  —  1 Feb 2026</text>
+    </g>
+    <g transform="translate(56 297)">
+      <path d="M0 0h1088" stroke="#89b8de" opacity=".36"/>
+      <g transform="translate(0 0)"><text y="57" font-size="37" fill="#f1f8ff">163,921</text><text x="155" y="54" font-weight="500" font-size="23" fill="#bccfe6">Records</text></g><g transform="translate(372 0)"><text y="57" font-size="37" fill="#f1f8ff">139,935</text><text x="155" y="54" font-weight="500" font-size="23" fill="#bccfe6">Domains</text></g><g transform="translate(744 0)"><text y="57" font-size="37" fill="#f1f8ff">155,282</text><text x="155" y="54" font-weight="500" font-size="23" fill="#bccfe6">Scan links</text></g>
+    </g>
+  </g>
+</g>
+</svg>

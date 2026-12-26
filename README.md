@@ -1,44 +1,53 @@
-# PhishDestroy · The @CarlyGriggs13 Twitter archive
+<a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/"><picture>
+  <source media="(max-width: 600px)" srcset="assets/archive-readme/cover-small.svg">
+  <img src="assets/archive-readme/cover.svg" width="100%" alt="PhishDestroy · @CarlyGriggs13 Twitter archive · 163,921 records from November 2022 through February 2026">
+</picture></a>
 
-[![Monthly activity from November 2022 to February 2026 · 163,921 records and 139,935 distinct names](assets/archive-readme/timeline.svg)](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/)
+<p align="center">
+  <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/"><img src="assets/archive-readme/browse.svg" width="31%" alt="Browse screenshots"></a>
+  <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts"><img src="assets/archive-readme/search.svg" width="31%" alt="Search posts"></a>
+  <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.txt"><img src="assets/archive-readme/names.svg" width="31%" alt="Download domains.txt"></a>
+</p>
 
-**[Get the plain domain list](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.txt)** · [Search posts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts) · [Browse screenshots](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/) · [Look up a domain](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains)
-
-## Three successful appeals. Still locked out.
+# Our reports are back in our hands
 
 Three times, X’s automated system approved our appeal. Three times, we tried to log in. Same locked account.
 
-After more than six months, our main account **[@Phish_Destroy](https://x.com/Phish_Destroy)** is finally back. We spent a while asking ourselves whether we still needed Twitter. By the third approval, we were wondering whether Twitter wanted us around.
+After more than six months, our main account **[@Phish_Destroy](https://x.com/Phish_Destroy)** is finally back. We used to wonder whether we still needed Twitter. By the third approval, we were wondering whether Twitter wanted us around.
 
-We do owe X a thank-you. The export finally worked, and we got our **@CarlyGriggs13** posts back.
+We do owe X a thank-you. **The export finally worked.** We got our **@CarlyGriggs13** posts back.
 
-Here’s what bothers us about leaving this work on a social network. Someone looking into a scam today might need a screenshot we posted two years ago. Whether they can find it shouldn’t depend on whether we can log in.
+If you’re investigating a scam today, a screenshot we posted two years ago might be the piece you need. Whether you can find it shouldn’t depend on whether we can log in.
 
-So we’ve put the reports here. You can look up a single name, check when it appeared, or take the whole dataset for your own research. You don’t need an X account.
+That’s why we put this archive here. [Look up a single domain](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains), [find an old post](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts) or download the full collection. No X account required.
 
-## Take the data
+## Download the archive
 
-| What you need | File | Size |
+| File | Contents | Size |
 | --- | --- | ---: |
-| 139,935 distinct names, one per line | [domains.txt](archive/domains.txt) | 2.8 MB |
-| Mention counts, first and last dates, reported registration details where available | [domains.csv.zip](archive/domains.csv.zip) | 2.4 MB |
-| 155,282 distinct urlscan screenshot URLs, one per line | [screenshots.txt.gz](archive/screenshots.txt.gz) | 3.2 MB |
-| 163,921 posts, replies and reposts, newest first | [posts.jsonl.gz](archive/posts.jsonl.gz) | 14.8 MB |
+| **[domains.txt](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.txt)** | 139,935 names, one per line | 2.8 MB |
+| [domains.csv.zip](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/domains.csv.zip) | Mention counts, first and last dates, reported registration details where available | 2.4 MB |
+| [screenshots.txt.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/screenshots.txt.gz) | 155,282 unique urlscan image links, one per line | 3.2 MB |
+| [posts.jsonl.gz](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/archive/posts.jsonl.gz) | 163,921 posts, replies and reposts, newest first | 14.8 MB |
 
-[Verify the four downloads with SHA-256](archive/SHA256SUMS) · [Open the numbered HTML pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html)
+[Browse the files in this repository](archive/) · [SHA-256 checksums](archive/SHA256SUMS) · [Data guide](#data-guide)
 
-**Just need the names?** `domains.txt` is sorted, deduplicated and lowercase. It keeps subdomains. Each line contains just the name, without a protocol, path or comment. The file uses ordinary dots. Treat the names as potentially unsafe.
+> **Historical reports can go stale.** Domains change hands. Check the evidence before blocking a name. For current reports, see [PhishDestroy’s maintained feed](https://github.com/phishdestroy/destroylist).
 
-**Looking for repeat mentions?** Open the CSV and filter `records` above 1. That gives you **13,398 names**. The two mention dates come from posts in this archive. A long gap between them tells you nothing about whether a site stayed online in between.
+### A starting point for researchers
 
-**Please check before blocking.** This list records what appeared in historical posts. Domains can change hands, and some posts quote other accounts. For current reports, see [PhishDestroy’s maintained feed](https://github.com/phishdestroy/destroylist).
+**13,398 names appear in more than one record.** To find them, [open the repeat mentions view](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains&type=repeated) or filter the CSV for `records > 1`. Select a name to read the posts behind those dates. A gap between two mentions tells you nothing about whether the site stayed online in between.
 
-## Find the evidence behind a report
+If you only need the names, [the plain list](archive/domains.txt) is sorted, deduplicated and lowercase. It keeps subdomains and uses ordinary dots. Each line contains one name without a protocol, path or comment.
 
-- **Screenshots** — Select an image to enlarge it. Use the arrow keys to browse the page, or follow the urlscan link to the report. The browser requests images from urlscan.io. Some may no longer be available.
-- **Posts** — Search for a domain, hashtag, mention or post ID. Both `example.org` and `example[.]org` work. Select a month on the chart to filter by date.
-- **Domains** — Select a name to see matching posts. Choose **Registrar stated** to see the one record that explicitly supplies both registrar and registration date. It’s a repost. We haven’t independently verified that attribution.
+## Explore the reports
+
+- **[Screenshots](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/)** — Select an image to enlarge it. Use the arrow keys to browse the page, or follow the urlscan link to the report. The browser requests images from urlscan.io. Some may no longer be available.
+- **[Posts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts)** — Search for a domain, hashtag, mention or post ID. Both `example.org` and `example[.]org` work. Select a month on the chart to filter by date.
+- **[Domains](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains)** — Select a name to see matching posts. Choose [Registrar stated](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains&type=registrar) to see the one record that explicitly supplies both registrar and registration date. It’s a repost. We haven’t independently verified that attribution.
 - **Export** — Save all matches across pages as CSV, JSON, JSONL or TXT. TXT gives you names in the domain view, PNG links in the gallery and dated text in the post view.
+
+[Browse all 2,595 numbered pages](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/page1.html) · [See the earliest posts](https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts&sort=old)
 
 ## What the archive covers
 
