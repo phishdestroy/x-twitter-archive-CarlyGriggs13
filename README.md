@@ -1,7 +1,9 @@
+<div align="center">
 <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/"><picture>
   <source media="(max-width: 600px)" srcset="assets/archive-readme/cover-small.svg">
   <img src="assets/archive-readme/cover.svg" width="100%" alt="PhishDestroy · @CarlyGriggs13 Twitter archive · 163,921 records from November 2022 through February 2026">
 </picture></a>
+</div>
 
 <p align="center">
   <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/"><img src="assets/archive-readme/browse.svg" width="31%" alt="Browse screenshots"></a>
