@@ -23,12 +23,14 @@
   <a href="#data-guide">Methods</a>
 </p>
 
-<a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=gallery&amp;q=zsyncswap.com"><picture>
-  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/archive-readme/tour-mobile-still.webp">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/archive-readme/tour-still.webp">
-  <source media="(max-width: 640px)" srcset="assets/archive-readme/tour-mobile.webp">
-  <img src="assets/archive-readme/tour.webp" width="1240" alt="Archive walkthrough. Search zsyncswap[.]com, open the original warning, check the second account and export the matching record.">
-</picture></a>
+<p align="center">
+  <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=gallery&amp;q=zsyncswap.com"><picture>
+    <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/archive-readme/tour-mobile-still.webp">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/archive-readme/tour-still.webp">
+    <source media="(max-width: 640px)" srcset="assets/archive-readme/tour-mobile.webp">
+    <img src="assets/archive-readme/tour.webp" width="1240" alt="Archive walkthrough. Search zsyncswap[.]com, open the original warning, check the second account and export the matching record.">
+  </picture></a>
+</p>
 
 <p align="center"><sub><a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=gallery&amp;q=zsyncswap.com">Try this search</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=domains&amp;type=repeated">Explore repeat mentions</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/web/directory.html">Browse 2,595 static pages</a></sub></p>
 
@@ -86,10 +88,12 @@ Somebody looking into a scam today might need a screenshot we posted two years a
 
 ## Where the records come from
 
-<a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/"><picture>
-  <source media="(max-width: 640px)" srcset="assets/archive-readme/activity-mobile.svg">
-  <img src="assets/archive-readme/activity.svg" width="1200" alt="Monthly records on a shared scale. @CarlyGriggs13 peaked at 11,082 in May 2024. @Phish_Destroy peaked at 6,655 selected alerts in November 2024.">
-</picture></a>
+<p align="center">
+  <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/data/"><picture>
+    <source media="(max-width: 640px)" srcset="assets/archive-readme/activity-mobile.svg">
+    <img src="assets/archive-readme/activity.svg" width="1200" alt="Monthly records on a shared scale. @CarlyGriggs13 peaked at 11,082 in May 2024. @Phish_Destroy peaked at 6,655 selected alerts in November 2024.">
+  </picture></a>
+</p>
 
 <p align="center"><sub>Monthly records in UTC · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/#view=posts&amp;from=2024-05-01&amp;to=2024-05-31">May 2024 posts</a> · <a href="https://phishdestroy.github.io/x-twitter-archive-CarlyGriggs13/phish-destroy/#view=posts&amp;from=2024-11-01&amp;to=2024-11-30">November 2024 alerts</a></sub></p>
 
