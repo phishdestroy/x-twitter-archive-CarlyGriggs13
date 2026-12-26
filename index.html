@@ -1,10 +1,97 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta http-equiv="refresh" content="0; URL='web/index.html'" />
-    <title>Redirecting...</title>
-  </head>
-  <body>
-    <p>If you're not redirected automatically, <a href="web/index.html">click here</a>.</p>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishDestroy · @CarlyGriggs13 Twitter archive</title>
+  <meta name="description" content="Search PhishDestroy's @CarlyGriggs13 posts, replies and reposts by domain, text or date. Download the historical records for research.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="archive/manifest.js"></script>
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<header>
+  <nav class="bound">
+    <a class="brand" href="./"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 2 32 7v10c0 8-8 14-14 17C12 31 4 25 4 17V7Z"/><circle cx="21" cy="11" r="3"/><path d="M21 14v6a5 5 0 0 1-10 0v-4l4 3"/></svg>PhishDestroy</a>
+    <button class="link" id="about">About<span> the archive</span></button>
+    <a href="https://github.com/phishdestroy/x-twitter-archive-CarlyGriggs13">GitHub <svg><use href="#arrow"/></svg></a>
+    <button class="solid" id="get"><svg><use href="#download"/></svg> Download<span> data</span></button>
+  </nav>
+  <div class="hero bound">
+    <div>
+      <div class="label handle"><span>𝕏 / Twitter</span> @CarlyGriggs13</div>
+      <h1>Phishing archive</h1>
+      <p><b id="total">163,921</b> records &nbsp;·&nbsp; <b id="hosts">139,935</b> distinct domains</p>
+    </div>
+    <div class="activity">
+      <div class="legend"><span class="label">Monthly activity</span><span id="monthHint">Select a month to filter</span></div>
+      <div id="bars" aria-label="Filter by month"></div>
+      <div class="years"><span>Nov 2022</span><span>2024</span><span>2025</span><span>Feb 2026</span></div>
+    </div>
+  </div>
+</header>
+<main class="bound">
+  <form id="filters">
+    <div class="query"><label><svg><use href="#search"/></svg><input id="q" name="q" type="search" maxlength="300" aria-label="Search archive" placeholder="Domain, keyword, #tag or post ID" autocomplete="off"></label><button class="solid">Search</button></div>
+    <div class="options">
+      <label>Type<select id="type" name="type"><option value="">All records</option><option value="post">Posts</option><option value="reply">Replies</option><option value="repost">Reposts</option><option value="domain">With domain</option><option value="scan">With urlscan</option></select></label>
+      <label>From<input type="date" id="from" name="from"></label>
+      <label>To<input type="date" id="to" name="to"></label>
+      <button class="link" id="reset" type="button">Reset</button>
+    </div>
+  </form>
+  <noscript>Enable JavaScript for search or <a href="archive/posts.jsonl.gz">download JSONL</a>.</noscript>
+  <div id="local" hidden>For offline search, open <strong>posts.jsonl.gz</strong> from the archive folder. The file stays on this device. <input type="file" aria-label="Choose local archive" id="file" accept=".gz"></div>
+  <section id="results" aria-label="Results">
+    <div class="toolbar">
+      <h2 id="count" aria-live="polite"></h2>
+      <select id="order" aria-label="Sort by date"><option value="">Newest first</option><option value="old">Oldest first</option></select>
+      <button class="link" id="export"><svg><use href="#download"/></svg> Export CSV</button>
+    </div>
+    <div id="status" role="status" hidden></div>
+    <div id="list"></div>
+    <div id="pager" hidden><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+  </section>
+</main>
+<footer class="bound">Historical reports · Dates in UTC · Reported sites may be unsafe. <a href="web/">Older screenshot index <svg><use href="#arrow"/></svg></a></footer>
+<dialog id="story">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="label">From PhishDestroy</div>
+  <h2>Three approvals later</h2>
+  <p>Three times, X’s automated appeals system told us we’d done nothing wrong. Three times, we tried to log in. Still locked out.</p>
+  <p>After more than six months, even our main account, <strong>@Phish_Destroy</strong>, is finally back.</p>
+  <p>Do we still need Twitter? Maybe the better question is whether Twitter wants us around.</p>
+  <p>We do owe X a thank-you, though. The export finally worked. We got our own posts back.</p>
+  <p>If you ever needed a report from <strong>@CarlyGriggs13</strong> or wanted the data for research, here it is. Search a domain, check when we reported it or take the whole dataset. No X account required.</p>
+  <a href="https://mastodon.social/@phishdestroy">PhishDestroy on Mastodon ↗</a>
+</dialog>
+<dialog id="downloads">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="label">Research files</div>
+  <h2>Download the archive</h2>
+  <p>All records, including replies and reposts. The text includes shortened links. Sensitive query values are masked. Treat reported addresses as potentially unsafe.</p>
+  <a class="solid" id="raw" href="archive/posts.jsonl.gz" download="posts.jsonl.gz">JSONL · gzip · 14.8 MB</a>
+  <button id="csv">All records · CSV</button>
+  <button id="domains">Unique domains with dates · CSV</button>
+  <p>CSV files are built on this device. Use Export CSV above the results to save a filtered selection.</p>
+  <a href="archive/SHA256SUMS">SHA-256 checksum</a> · <a href="https://github.com/phishdestroy/x-twitter-archive-CarlyGriggs13#data-guide">Field guide</a>
+</dialog>
+<template id="entry">
+  <details>
+    <summary>
+      <span class="when"><time></time><small></small></span>
+      <span class="subject"><strong></strong><span></span></span>
+      <span class="kind"></span><svg><use href="#down"/></svg>
+    </summary>
+    <div class="body"><p></p><small></small><div class="actions"></div></div>
+  </details>
+</template>
+</body>
 </html>
